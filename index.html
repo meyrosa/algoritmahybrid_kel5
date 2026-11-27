@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Petualangan Metaheuristik Hybrid: Cloud Task Scheduling (PSO-EO & GA-SA)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,500;0,700;0,800;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Animated Dual-World Background Canvas -->
+  <canvas id="bg-world-canvas"></canvas>
+
+  <!-- Slim Top Navbar -->
+  <header class="top-navbar">
+    <div class="nav-brand">
+      <span>☁️</span>
+      <span>CloudMeta</span>
+    </div>
+    <nav class="nav-scroll-links" aria-label="Navigasi Bab">
+      <a href="#bab-1" class="nav-link">Bab 1: Cloud &amp; Jebakan</a>
+      <a href="#bab-2" class="nav-link">Bab 2: Hybrid PSO-EO</a>
+      <a href="#bab-3" class="nav-link">Bab 3: Hybrid GA-SA</a>
+      <a href="#bab-4" class="nav-link">Bab 4: Adu Studi Kasus</a>
+    </nav>
+    <button id="theme-toggle" class="theme-toggle-btn" type="button" aria-label="Ganti Tema Dunia">
+      <span id="theme-icon">☀️</span>
+      <span id="theme-label">Dunia GA-SA</span>
+    </button>
+  </header>
+
+  <main class="page-wrapper">
+    <!-- Frameless Opening Hero (No White Card Block) -->
+    <section class="hero-opening">
+      <div class="hero-badge">🎓 Scrollytelling Interaktif • Metaheuristik Hybrid</div>
+      <h1 class="hero-title">Menjinakkan Antrean Raksasa Cloud dengan Hybrid PSO-EO &amp; Hybrid GA-SA</h1>
+      <p class="hero-subtitle">
+        Bagaimana ribuan tugas komputasi dibagi adil ke server virtual agar selesai secepat kilat tanpa ada satu pun server yang tumbang? Jelajahi cerita, analogi, dan simulasi ala game 2D di setiap bab!
+      </p>
+      <div class="start-action-row">
+        <button type="button" id="start-journey-btn" class="start-blue-btn">
+          Ayo Kita Mulai
+        </button>
+      </div>
+    </section>
+
+    <!-- Chapters Container (Appears When "Ayo Kita Mulai" Is Pressed) -->
+    <div id="chapters-journey" class="chapters-journey-container">
+      <!-- =========================================================
+           BAB 1: PENGANTAR CLOUD & SINERGI HYBRID
+           ========================================================= -->
+      <section id="bab-1" class="chapter-section">
+        <div class="chapter-deck-wrapper">
+          <div class="chapter-deck-card" data-deck="1" tabindex="0" role="button" aria-expanded="false">
+            <span class="deck-corner-tag">KARTU BAB 1 / 4</span>
+            <span class="deck-icon-emblem">☁️⚖️</span>
+            <h2 class="deck-title">Bab 1 — Pengantar Cloud &amp; Sinergi Hybrid</h2>
+            <p class="deck-desc">
+              Memahami mengapa membagi tugas di Cloud Computing tergolong masalah sulit (NP-Hard), tantangan beban kerja nyata, serta jebakan Local Optimum vs Global Optimum.
+            </p>
+            <span class="deck-cta-pill">✨ Ketuk Kartu untuk Membuka Materi</span>
+          </div>
+        </div>
+
+        <div class="chapter-content-tray" id="tray-1">
+          <!-- Card 1.1 -->
+          <article class="game-card">
+            <div class="card-header-row">
+              <span class="card-step-badge">Konsep 1.1</span>
+              <h3 class="card-title">Mengapa Penjadwalan Cloud Disebut Masalah NP-Hard?</h3>
+            </div>
+            <p class="card-body-text">
+              Di pusat data komputasi awan (<em>Cloud Computing</em>), jutaan permintaan pengguna masuk bersamaan—mulai dari memproses pembayaran, merender video, hingga melatih model kecerdasan buatan. Tugas-tugas ini harus didistribusikan ke sekumpulan mesin virtual (<strong>Virtual Machine / VM</strong>) yang memiliki kapasitas prosesor dan kecepatan berbeda-beda.
+            </p>
+            <div class="analogy-box">
+              <div class="analogy-box-title">🛒 Analogi Kasir Supermarket</div>
+              Bayangkan ada <strong>3 kasir</strong> dengan kecepatan berbeda (Kasir 1 super cepat, Kasir 2 sedang, Kasir 3 lambat) dan <strong>20 keranjang belanja</strong> berisi jumlah barang yang beragam. Jika semua keranjang penuh ditumpuk di Kasir 1 sementara Kasir 2 dan 3 menganggur, pintu keluar toko akan macet total. Waktu hingga <strong>kasir terakhir selesai melayani pelanggannya</strong> itulah yang disebut
+              <button type="button" class="glossary-term" data-term="makespan">Makespan ℹ️</button>.
+            </div>
+            <p class="card-body-text">
+              Jika ada $N$ tugas dan $M$ mesin virtual, terdapat $M^N$ kemungkinan kombinasi jadwal. Untuk 50 tugas dan 10 VM saja, jumlah kombinasinya mencapai $10^{50}$—mustahil dicek satu per satu oleh komputer tercepat sekalipun. Oleh sebab itu, penjadwalan tugas cloud tergolong masalah <strong>NP-Hard</strong> yang membutuhkan pendekatan cerdas untuk menjaga
+              <button type="button" class="glossary-term" data-term="loadbalancing">Load Balancing ℹ️</button>.
+            </p>
+          </article>
+
+          <!-- Card 1.2: Mini Manual Scheduling Playground -->
+          <article class="game-card">
+            <div class="card-header-row">
+              <span class="card-step-badge">Mini-Lab 1.2</span>
+              <h3 class="card-title">Coba Sendiri: Geser Tugas &amp; Tekan Angka Makespan!</h3>
+            </div>
+            <p class="card-body-text">
+              Klik tombol pada setiap paket tugas di bawah ini untuk memindahkannya antar <strong>VM-1 (Cepat: 2x)</strong>, <strong>VM-2 (Normal: 1x)</strong>, dan <strong>VM-3 (Hemat: 0.5x)</strong>. Perhatikan bahwa <strong>Makespan</strong> ditentukan oleh VM yang waktu selesainya paling lama!
+            </p>
+            <div class="mini-sandbox-grid" id="mini-sandbox-container"></div>
+            <div class="analogy-box" id="mini-sandbox-score" style="margin-top:16px;">
+              ⏱️ <strong>Makespan Saat Ini: 14.0 detik</strong> — Coba pindahkan tugas berat dari VM-3 agar semua VM selesai hampir bersamaan!
+            </div>
+          </article>
+
+          <!-- Card 1.3: Local vs Global Optimum -->
+          <article class="game-card">
+            <div class="card-header-row">
+              <span class="card-step-badge">Konsep 1.3</span>
+              <h3 class="card-title">Jebakan Lembah Palsu: Local Optimum vs Global Optimum</h3>
+            </div>
+            <p class="card-body-text">
+              Algoritma pencarian biasa sering kali puas begitu menemukan solusi yang "lumayan bagus" di sekitarnya, padahal masih ada solusi jauh lebih cepat di lembah sebelah. Inilah perbedaan mendasar antara
+              <button type="button" class="glossary-term" data-term="optima">Local vs Global Optima ℹ️</button>.
+            </p>
+            <div class="workflow-grid">
+              <div class="workflow-step-card">
+                <div class="wf-num">🔭</div>
+                <div class="wf-title">Eksplorasi Global (PSO &amp; GA)</div>
+                <div class="wf-desc">
+                  Menyebar banyak agen/kandidat ke seluruh peta kemungkinan secara serentak agar cepat menemukan wilayah solusi terbaik secara luas.
+                </div>
+              </div>
+              <div class="workflow-step-card">
+                <div class="wf-num">🔬</div>
+                <div class="wf-title">Eksploitasi Lokal &amp; Pelarian (EO &amp; SA)</div>
+                <div class="wf-desc">
+                  Membedah detail komponen terburuk atau berani mengambil langkah berisiko terukur untuk melompat keluar dari jebakan <em>Local Optimum</em>.
+                </div>
+              </div>
+              <div class="workflow-step-card">
+                <div class="wf-num">🤝</div>
+                <div class="wf-title">Kekuatan Sinergi Hybrid</div>
+                <div class="wf-desc">
+                  Menggabungkan kecepatan eksplorasi populasi (PSO / GA) dengan ketajaman perbaikan lokal (EO / SA) menghasilkan jadwal yang jauh lebih seimbang dan konsisten.
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           BAB 2: HYBRID PSO-EO
+           ========================================================= -->
+      <section id="bab-2" class="chapter-section">
+        <div class="chapter-deck-wrapper">
+          <div class="chapter-deck-card" data-deck="2" tabindex="0" role="button" aria-expanded="false">
+            <span class="deck-corner-tag">KARTU BAB 2 / 4</span>
+            <span class="deck-icon-emblem">🐦⚡</span>
+            <h2 class="deck-title">Bab 2 — Hybrid PSO-EO</h2>
+            <p class="deck-desc">
+              Perpaduan kecerdasan kawanan burung Particle Swarm Optimization (PSO) dan mekanisme eliminasi komponen terburuk Extremal Optimization (EO) berdasarkan Cheikh &amp; Walker (2022) dan Chen et al. (2010).
+            </p>
+            <span class="deck-cta-pill">✨ Ketuk Kartu untuk Membuka Materi</span>
+          </div>
+        </div>
+
+        <div class="chapter-content-tray" id="tray-2">
+          <!-- Card 2.1: Analogy & Journal Cycle -->
+          <article class="game-card">
+            <div class="card-header-row">
+              <span class="card-step-badge">Alur Jurnal 2.1</span>
+              <h3 class="card-title">Siklus Kerja Asli Hybrid PSO-EO (Cheikh &amp; Walker, 2022)</h3>
+            </div>
+            <p class="card-body-text">
+              Dalam literatur penjadwalan tugas cloud oleh <strong>Cheikh &amp; Walker (2022)</strong> serta fondasi <strong>Chen et al. (2010)</strong>, setiap kandidat jadwal tidak direpresentasikan sebagai daftar angka biasa, melainkan sebuah
+              <button type="button" class="glossary-term" data-term="binarymatrix">Matriks Biner (Task × VM) ℹ️</button>
+              berukuran $N \times M$, di mana nilai <strong>1</strong> menandakan tugas $i$ ditugaskan ke VM $j$, dan setiap baris tepat memiliki satu angka 1.
+            </p>
+            <div class="analogy-box">
+              <div class="analogy-box-title">🐦 Analogi Kawanan Burung &amp; Inspektur Pelatuk</div>
+              Bayangkan sekawanan burung terbang mencari lembah paling subur. <strong>PSO</strong> membuat setiap burung menyesuaikan arah terbangnya berdasarkan pengalaman terbaik pribadinya (<code>pBest</code>) dan pemimpin kawanan (<code>gBest</code>). Namun, saat seluruh kawanan terjebak di lembah yang macet, <strong>Inspektur Pelatuk EO</strong> turun memeriksa setiap sarang VM, mencari <strong>sarang yang paling penuh sesak (fitness lokal terburuk)</strong>, lalu mematuk satu balok tugas dari sana dan memindahkannya ke VM yang lebih longgar!
+            </div>
+
+            <div class="workflow-grid">
+              <div class="workflow-step-card">
+                <div class="wf-num">1</div>
+                <div class="wf-title">Inisialisasi Matriks Biner</div>
+                <div class="wf-desc">
+                  Bangkitkan populasi partikel berupa <strong>Matriks Biner ($N \times M$)</strong> acak yang valid (setiap tugas tepat masuk ke satu VM).
+                </div>
+              </div>
+              <div class="workflow-step-card">
+                <div class="wf-num">2</div>
+                <div class="wf-title">Evaluasi Makespan, pBest &amp; gBest</div>
+                <div class="wf-desc">
+                  Hitung waktu selesai tiap VM untuk memperoleh <em>Makespan</em>. Simpan rekor terbaik individu (<code>pBest</code>) dan terbaik global (<code>gBest</code>).
+                </div>
+              </div>
+              <div class="workflow-step-card">
+                <div class="wf-num">3</div>
+                <div class="wf-title">Fase PSO (Kecepatan &amp; Transfer Biner)</div>
+                <div class="wf-desc">
+                  Perbarui vektor kecepatan berdasarkan <code>pBest</code> dan <code>gBest</code>, lalu petakan kembali ke posisi biner (0/1) melalui fungsi transfer probabilistik.
+                </div>
+              </div>
+              <div class="workflow-step-card">
+                <div class="wf-num">4</div>
+                <div class="wf-title">Fase EO (Fitness Lokal &amp; Power-Law)</div>
+                <div class="wf-desc">
+                  Hitung <em>fitness lokal</em> tiap VM, urutkan dari beban terburuk, pilih <strong>VM paling overload</strong> via distribusi <em>power-law</em>, lalu mutasikan tugasnya ke VM lebih longgar sebelum menghasilkan output <code>gBest</code>.
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2.2: Interactive 2D Game Simulation PSO-EO -->
+          <article class="sim-stage-card">
+            <div class="sim-top-toolbar">
+              <div class="sim-stage-title">🎮 Panggung Simulasi 2D: Kawanan PSO &amp; Inspektur EO</div>
+              <button type="button" class="theater-expand-btn" data-open-theater="pso">
+                🔍 Perbesar Mode Teater
+              </button>
+            </div>
+
+            <div class="canvas-click-wrapper" data-open-theater="pso" title="Klik kanvas untuk membuka Mode Teater Layar Penuh">
+              <canvas id="canvas-pso" class="sim-canvas" width="960" height="540"></canvas>
+              <span class="canvas-zoom-hint">🖱️ Klik kanvas untuk layar penuh</span>
+            </div>
+
+            <div class="sim-controls-bar">
+              <div class="btn-group">
+                <button type="button" class="sim-btn" id="pso-prev">⬅️ Sebelumnya</button>
+                <button type="button" class="sim-btn primary" id="pso-next">Langkah Berikutnya ➡️</button>
+                <button type="button" class="sim-btn" id="pso-auto">▶️ Auto Play</button>
+                <button type="button" class="sim-btn" id="pso-reset">🔄 Reset</button>
+              </div>
+              <div id="pso-step-badge" class="card-step-badge">Langkah 1 / 5</div>
+            </div>
+
+            <div class="sim-detail-panel">
+              <div class="sim-step-indicator" id="pso-detail-title">Langkah 1: Inisialisasi Populasi &amp; Matriks Biner Awal</div>
+              <p class="sim-explanation-text" id="pso-detail-desc">
+                Enam paket tugas (T1 sampai T6) didistribusikan awal ke tiga server virtual (VM-1, VM-2, VM-3). Terlihat VM-1 menanggung tumpukan sangat tinggi sehingga garis laser TARGET MAKESPAN berada di puncak 18 detik.
+              </p>
+
+              <!-- Live Binary Matrix Table -->
+              <div class="data-table-wrap">
+                <table class="clean-table hover-matrix-table" id="pso-matrix-table">
+                  <thead>
+                    <tr>
+                      <th>Tugas (Task)</th>
+                      <th>Bobot (MI)</th>
+                      <th>VM-1 (Cepat)</th>
+                      <th>VM-2 (Normal)</th>
+                      <th>VM-3 (Hemat)</th>
+                      <th>Penugasan Aktif</th>
+                    </tr>
+                  </thead>
+                  <tbody id="pso-matrix-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           BAB 3: HYBRID GA-SA
+           ========================================================= -->
+      <section id="bab-3" class="chapter-section">
+        <div class="chapter-deck-wrapper">
+          <div class="chapter-deck-card" data-deck="3" tabindex="0" role="button" aria-expanded="false">
+            <span class="deck-corner-tag">KARTU BAB 3 / 4</span>
+            <span class="deck-icon-emblem">🦋🔥</span>
+            <h2 class="deck-title">Bab 3 — Hybrid GA-SA</h2>
+            <p class="deck-desc">
+              Kombinasi evolusi populasi Genetic Algorithm (GA) dengan tempaan termodinamika Simulated Annealing (SA) dan 3 operator ketetanggaan berdasarkan Tanha et al. (2021), Aktan &amp; Bulut (2022), serta Gan et al. (2010).
+            </p>
+            <span class="deck-cta-pill">✨ Ketuk Kartu untuk Membuka Materi</span>
+          </div>
+        </div>
+
+        <div class="chapter-content-tray" id="tray-3">
+          <!-- Card 3.1: Journal Workflow -->
+          <article class="game-card">
+            <div class="card-header-row">
+              <span class="card-step-badge">Alur Jurnal 3.1</span>
+              <h3 class="card-title">Siklus Kerja Asli Hybrid GA-SA (Tanha et al., 2021; Aktan &amp; Bulut, 2022)</h3>
+            </div>
+            <p class="card-body-text">
+              Pada kerangka kerja <strong>Tanha et al. (2021)</strong>, tugas yang masuk ke dalam antrean Cloud dikelola terlebih dahulu melalui mekanisme
+              <button type="button" class="glossary-term" data-term="slidingwindow">Variable-Length Sliding Window ℹ️</button>.
+              Jika jumlah tugas dalam jendela antrean lebih sedikit atau sama dengan jumlah VM tersedia ($N \le M$), sistem langsung memakai jalur cepat
+              <button type="button" class="glossary-term" data-term="greedy">Greedy Algorithm ℹ️</button>.
+              Namun saat tugas membludak ($N > M$), siklus evolusi GA dan pendinginan termodinamika SA mengambil alih kendali.
+            </p>
+
+            <div class="analogy-box">
+              <div class="analogy-box-title">🦋🔥 Analogi Taman Kupu-Kupu &amp; Tungku Pandai Besi</div>
+              Di <strong>Fase 1 (Genetic Algorithm)</strong>, dua kupu-kupu induk terbaik bertemu di udara untuk memadukan corak sayap genetik mereka (<button type="button" class="glossary-term" data-term="crossover">Crossover &amp; Mutation ℹ️</button>) melahirkan generasi jadwal baru. Selanjutnya, kromosom terbaik dikirim ke <strong>Fase 2 (Tungku Pandai Besi Simulated Annealing)</strong>: saat suhu tungku masih panas membara, pandai besi berani menukar posisi balok tugas meski sempat membuat beban naik sementara (kriteria Metropolis $e^{-\Delta f / T}$) demi melompati jebakan <em>local optima</em>, lalu perlahan mendinginkan suhu (<button type="button" class="glossary-term" data-term="cooling">Cooling Schedule ℹ️</button>) hingga logam jadwal mengeras sempurna!
+            </div>
+
+            <div class="workflow-grid">
+              <div class="workflow-step-card">
+                <div class="wf-num">1</div>
+                <div class="wf-title">Sliding Window &amp; Percabangan Greedy</div>
+                <div class="wf-desc">
+                  Kelompokkan tugas dalam <em>Variable-Length Sliding Window</em>. Jika tugas $\le$ jumlah VM, langsung jadwalkan via <strong>Greedy</strong>. Jika lebih banyak, lanjut ke GA-SA.
+                </div>
+              </div>
+              <div class="workflow-step-card">
+                <div class="wf-num">2</div>
+                <div class="wf-title">Fase 1 GA (Loop Generasi)</div>
+                <div class="wf-desc">
+                  Inisialisasi kromosom, lalu jalankan <strong>Elitism</strong> (simpan juara bertahan), <strong>Tournament Selection</strong>, <strong>Ordered Crossover</strong>, dan <strong>Swap Mutation</strong>.
+                </div>
+              </div>
+              <div class="workflow-step-card">
+                <div class="wf-num">3</div>
+                <div class="wf-title">Fase 2 Thermodynamic SA ($T &gt; T_{\min}$)</div>
+                <div class="wf-desc">
+                  Uji <strong>3 Operator Tetangga</strong> (<em>Swap, Insertion, Inversion</em>). Terapkan kriteria penerimaan Metropolis $\exp(-\Delta f / T)$ saat suhu panas untuk kabur dari <em>local optima</em>.
+                </div>
+              </div>
+              <div class="workflow-step-card">
+                <div class="wf-num">4</div>
+                <div class="wf-title">Cooling Schedule &amp; Output Optimal</div>
+                <div class="wf-desc">
+                  Turunkan suhu secara bertahap ($T \leftarrow \alpha \cdot T$) hingga mencapai kristal solusi terdingin dan paling stabil sebagai jadwal akhir.
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3.2: Interactive 2D Game Simulation GA-SA -->
+          <article class="sim-stage-card">
+            <div class="sim-top-toolbar">
+              <div class="sim-stage-title">🎮 Panggung Simulasi 2D: Kupu-Kupu GA &amp; Tungku Pandai Besi SA</div>
+              <button type="button" class="theater-expand-btn" data-open-theater="gasa">
+                🔍 Perbesar Mode Teater
+              </button>
+            </div>
+
+            <div class="canvas-click-wrapper" data-open-theater="gasa" title="Klik kanvas untuk membuka Mode Teater Layar Penuh">
+              <canvas id="canvas-gasa" class="sim-canvas" width="960" height="540"></canvas>
+              <span class="canvas-zoom-hint">🖱️ Klik kanvas untuk layar penuh</span>
+            </div>
+
+            <div class="sim-controls-bar">
+              <div class="btn-group">
+                <button type="button" class="sim-btn" id="gasa-prev">⬅️ Sebelumnya</button>
+                <button type="button" class="sim-btn primary" id="gasa-next">Langkah Berikutnya ➡️</button>
+                <button type="button" class="sim-btn" id="gasa-auto">▶️ Auto Play</button>
+                <button type="button" class="sim-btn" id="gasa-reset">🔄 Reset</button>
+              </div>
+              <div class="btn-group" aria-label="Pilih Operator Tetangga SA">
+                <button type="button" class="sim-btn active-op" data-sa-op="swap">🔥 Op 1: Swap</button>
+                <button type="button" class="sim-btn" data-sa-op="insertion">🔥 Op 2: Insertion</button>
+                <button type="button" class="sim-btn" data-sa-op="inversion">🔥 Op 3: Inversion</button>
+              </div>
+            </div>
+
+            <div class="sim-detail-panel">
+              <div class="sim-step-indicator" id="gasa-detail-title">Langkah 1: Antrean Sliding Window &amp; Seleksi Induk GA</div>
+              <p class="sim-explanation-text" id="gasa-detail-desc">
+                Jendela antrean menerima 6 tugas sekaligus (lebih banyak dari 3 VM sehingga jalur Hybrid GA-SA aktif). Dua kupu-kupu induk terbaik dipilih melalui Tournament Selection untuk bersiap melakukan persilangan genetik.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           BAB 4: STUDI KASUS RINGAN, SIMULASI ADU HASIL & REFERENSI
+           ========================================================= -->
+      <section id="bab-4" class="chapter-section">
+        <div class="chapter-deck-wrapper">
+          <div class="chapter-deck-card" data-deck="4" tabindex="0" role="button" aria-expanded="false">
+            <span class="deck-corner-tag">KARTU BAB 4 / 4</span>
+            <span class="deck-icon-emblem">🏆⚔️</span>
+            <h2 class="deck-title">Bab 4 — Studi Kasus Flash Sale &amp; Adu Hasil</h2>
+            <p class="deck-desc">
+              Uji tanding langsung Hybrid PSO-EO melawan Hybrid GA-SA pada skenario nyata 8 tugas transaksi &amp; rendering gambar saat puncak Flash Sale pada 3 VM berbeda kecepatan, lengkap dengan tabel perbandingan &amp; daftar pustaka.
+            </p>
+            <span class="deck-cta-pill">✨ Ketuk Kartu untuk Membuka Materi</span>
+          </div>
+        </div>
+
+        <div class="chapter-content-tray" id="tray-4">
+          <!-- Card 4.1: Case Study Setup -->
+          <article class="game-card">
+            <div class="card-header-row">
+              <span class="card-step-badge">Skenario Nyata 4.1</span>
+              <h3 class="card-title">Studi Kasus: Lonjakan 8 Tugas Saat Puncak Flash Sale</h3>
+            </div>
+            <p class="card-body-text">
+              Sebuah platform <em>e-commerce</em> menghadapi lonjakan trafik pada detik pertama promo <strong>Flash Sale</strong>. Terdapat <strong>8 tugas komputasi heterogen (T1–T8)</strong> yang harus segera diselesaikan oleh <strong>3 Virtual Machine</strong> dengan kecepatan pemrosesan (MIPS) berbeda:
+            </p>
+            <div class="workflow-grid">
+              <div class="workflow-step-card">
+                <div class="wf-num">⚡</div>
+                <div class="wf-title">VM-1 (Compute Optimized — 2.0x)</div>
+                <div class="wf-desc">Server berkecepatan tinggi. Tugas berbobot 8 satuan selesai hanya dalam <strong>4.0 detik</strong>.</div>
+              </div>
+              <div class="workflow-step-card">
+                <div class="wf-num">⚙️</div>
+                <div class="wf-title">VM-2 (General Purpose — 1.0x)</div>
+                <div class="wf-desc">Server standar. Tugas berbobot 8 satuan selesai dalam <strong>8.0 detik</strong>.</div>
+              </div>
+              <div class="workflow-step-card">
+                <div class="wf-num">🐢</div>
+                <div class="wf-title">VM-3 (Economy Node — 0.5x)</div>
+                <div class="wf-desc">Server hemat daya. Tugas berbobot 8 satuan membutuhkan <strong>16.0 detik</strong> jika salah ditempatkan!</div>
+              </div>
+            </div>
+
+            <div class="data-table-wrap">
+              <table class="clean-table hover-matrix-table">
+                <thead>
+                  <tr>
+                    <th>Kode Tugas</th>
+                    <th>Jenis Pekerjaan Cloud</th>
+                    <th>Beban Komputasi</th>
+                    <th>Waktu di VM-1 (2x)</th>
+                    <th>Waktu di VM-2 (1x)</th>
+                    <th>Waktu di VM-3 (0.5x)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>T1</strong></td><td>Validasi Keranjang &amp; Stok</td><td>4 satuan</td><td>2.0 s</td><td>4.0 s</td><td>8.0 s</td></tr>
+                  <tr><td><strong>T2</strong></td><td>Enkripsi Gerbang Pembayaran</td><td>6 satuan</td><td>3.0 s</td><td>6.0 s</td><td>12.0 s</td></tr>
+                  <tr><td><strong>T3</strong></td><td>Rendering Banner Promo HD</td><td>8 satuan</td><td>4.0 s</td><td>8.0 s</td><td>16.0 s</td></tr>
+                  <tr><td><strong>T4</strong></td><td>Kalkulasi Ongkir Real-Time</td><td>4 satuan</td><td>2.0 s</td><td>4.0 s</td><td>8.0 s</td></tr>
+                  <tr><td><strong>T5</strong></td><td>Generasi Invoice PDF Massal</td><td>6 satuan</td><td>3.0 s</td><td>6.0 s</td><td>12.0 s</td></tr>
+                  <tr><td><strong>T6</strong></td><td>Sinkronisasi Gudang Logistik</td><td>4 satuan</td><td>2.0 s</td><td>4.0 s</td><td>8.0 s</td></tr>
+                  <tr><td><strong>T7</strong></td><td>Kompresi Thumbnail Produk</td><td>2 satuan</td><td>1.0 s</td><td>2.0 s</td><td>4.0 s</td></tr>
+                  <tr><td><strong>T8</strong></td><td>Notifikasi Push &amp; Webhook</td><td>1 satuan</td><td>0.5 s</td><td>1.0 s</td><td>2.0 s</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Card 4.2: Side-by-Side Arena Simulation -->
+          <article class="sim-stage-card">
+            <div class="sim-top-toolbar">
+              <div class="sim-stage-title">⚔️ Arena Adu Hasil Side-by-Side: PSO-EO vs GA-SA</div>
+              <button type="button" class="theater-expand-btn" data-open-theater="arena">
+                🔍 Perbesar Mode Teater
+              </button>
+            </div>
+
+            <div class="canvas-click-wrapper" data-open-theater="arena" title="Klik kanvas untuk membuka Mode Teater Layar Penuh">
+              <canvas id="canvas-arena" class="sim-canvas" width="960" height="540"></canvas>
+              <span class="canvas-zoom-hint">🖱️ Klik kanvas untuk layar penuh</span>
+            </div>
+
+            <div class="sim-controls-bar">
+              <div class="btn-group">
+                <button type="button" class="sim-btn" id="arena-prev">⬅️ Sebelumnya</button>
+                <button type="button" class="sim-btn primary" id="arena-next">Langkah Berikutnya ➡️</button>
+                <button type="button" class="sim-btn" id="arena-auto">▶️ Auto Play</button>
+                <button type="button" class="sim-btn" id="arena-reset">🔄 Reset</button>
+              </div>
+              <div id="arena-step-badge" class="card-step-badge">Ronde 1 / 4</div>
+            </div>
+
+            <div class="sim-detail-panel">
+              <div class="sim-step-indicator" id="arena-detail-title">Ronde 1: Distribusi Awal Acak pada Kedua Algoritma</div>
+              <p class="sim-explanation-text" id="arena-detail-desc">
+                Baik PSO-EO maupun GA-SA memulai dengan pembagian awal yang timpang (Makespan awal 18.0 detik) karena beberapa tugas berat menumpuk di VM-2 dan VM-3. Tekan "Langkah Berikutnya" untuk menyaksikan bagaimana masing-masing mekanisme mengoptimalkan jadwal!
+              </p>
+
+              <div class="winner-trophy-card" id="arena-winner-box" style="display:none;">
+                <div class="winner-badge">🏆 ALGORITMA UNGGUL: HYBRID GA-SA (Makespan 10.0s vs 11.0s)</div>
+                <p class="card-body-text" style="margin-bottom:0;">
+                  <strong>Mengapa Hybrid GA-SA Lebih Unggul pada Studi Kasus Heterogen Ini?</strong><br>
+                  1. <strong>Eksplorasi Kombinatorial &amp; Penyempurnaan Multi-Operator:</strong> Pada Fase 1, <em>Ordered Crossover</em> GA menukar blok urutan tugas secara utuh antar induk, lalu pada Fase 2, <em>Thermodynamic SA</em> menguji <strong>3 operator tetangga (Swap, Insertion, Inversion)</strong> secara berurutan. Operator <em>Insertion</em> dan <em>Inversion</em> memungkinkan pergeseran sekaligus pembalikan urutan tugas berat (T2, T3, T5) ke <strong>VM-1 (2x cepat)</strong> tanpa merusak keseimbangan VM-2 dan VM-3, menghasilkan distribusi beban rata sempurna <strong>[10.0s, 10.0s, 10.0s]</strong> (<em>Degree of Imbalance = 0.00</em>).<br>
+                  2. <strong>Karakteristik Hybrid PSO-EO:</strong> Inspektur EO sangat cepat memangkas puncak tumpukan dari VM terburuk menggunakan seleksi <em>power-law</em>, sehingga langsung turun drastis ke <strong>[11.0s, 9.0s, 8.0s]</strong> (Makespan 11.0s). Namun karena EO memutasi satu komponen terburuk secara bertahap tanpa operator pembalikan urutan blok (<em>Inversion</em>), PSO-EO berhenti tepat 1 detik di atas titik keseimbangan absolut GA-SA.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4.3: Full Comparison Table & Bibliography -->
+          <article class="game-card">
+            <div class="card-header-row">
+              <span class="card-step-badge">Sintesis 4.3</span>
+              <h3 class="card-title">Tabel Komparasi Lengkap: Hybrid PSO-EO vs Hybrid GA-SA</h3>
+            </div>
+
+            <div class="data-table-wrap">
+              <table class="clean-table hover-matrix-table">
+                <thead>
+                  <tr>
+                    <th>Aspek Evaluasi</th>
+                    <th>Hybrid PSO-EO</th>
+                    <th>Hybrid GA-SA</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Inspirasi Alam</strong></td>
+                    <td>Kawanan burung mencari makan (PSO) + Seleksi komponen terburuk ekosistem (EO)</td>
+                    <td>Evolusi genetik populasi (GA) + Pendinginan logam pandai besi (SA)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Representasi Solusi</strong></td>
+                    <td>Matriks Biner ($N \times M$) dengan pembaruan kecepatan &amp; fungsi transfer</td>
+                    <td>Kromosom urutan tugas / vektor pemetaan VM dengan jendela antrean dinamis</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Mekanisme Eksplorasi</strong></td>
+                    <td>Percepatan partikel mengikuti memori pribadi (<code>pBest</code>) &amp; kawanan (<code>gBest</code>)</td>
+                    <td><em>Tournament Selection</em>, <em>Ordered Crossover</em>, dan <em>Swap Mutation</em></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Cara Kabur dari Local Optima</strong></td>
+                    <td>Menghitung <em>fitness lokal</em> tiap VM, memilih VM paling overload (<em>power-law</em>), dan memutasi tugasnya</td>
+                    <td>Menerima solusi lebih buruk sementara via probabilitas Metropolis $\exp(-\Delta f / T)$ saat suhu panas</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Operator Perbaikan Lokal</strong></td>
+                    <td>Mutasi komponen terburuk tunggal berbasis peringkat beban VM</td>
+                    <td>3 Operator Tetangga sekaligus: <em>Swap</em>, <em>Insertion</em>, dan <em>Inversion</em></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Keunggulan Utama</strong></td>
+                    <td>Konvergensi sangat cepat dengan parameter lebih ringkas untuk beban dinamis besar</td>
+                    <td>Presisi <em>load balancing</em> sangat tinggi pada mesin heterogen berkat penyempurnaan SA</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="card-header-row" style="margin-top:28px;">
+              <span class="card-step-badge">Referensi Ilmiah</span>
+              <h3 class="card-title">Daftar Pustaka</h3>
+            </div>
+            <ol class="bib-list">
+              <li class="bib-item">
+                <strong>1. Salmi Cheikh &amp; Jessie J. Walker (2022)</strong>, <em>International Journal of Applied Metaheuristic Computing (IJAMC)</em>, Vol. 13, Issue 1, pp. 1–25. DOI: <code>10.4018/IJAMC.2022010105</code>.
+              </li>
+              <li class="bib-item">
+                <strong>2. Min-Rong Chen et al. (2010)</strong>, <em>Applied Soft Computing</em>, Vol. 10, Issue 2. DOI: <code>10.1016/j.asoc.2009.08.014</code>.
+              </li>
+              <li class="bib-item">
+                <strong>3. Mozhdeh Tanha, Mirsaeid Hosseini Shirvani &amp; Amir Masoud Rahmani (2021)</strong>, <em>Neural Computing and Applications</em>, Vol. 33. DOI: <code>10.1007/s00521-021-06289-9</code>.
+              </li>
+              <li class="bib-item">
+                <strong>4. Merve Nur Aktan &amp; Hasan Bulut (2022)</strong>, <em>Concurrency and Computation: Practice and Experience</em>, Vol. 34, Issue 9. DOI: <code>10.1002/cpe.6513</code>.
+              </li>
+              <li class="bib-item">
+                <strong>5. Gan Guo-ning, Huang Ting-lei &amp; Gao Shuai (2010)</strong>, <em>IEEE International Conference on Information Science and Security (ICISS)</em>. DOI: <code>10.1109/ICISS.2010.5655013</code>.
+              </li>
+            </ol>
+
+            <div class="finish-chapter-bar">
+              <button type="button" id="close-and-home-btn" class="close-journey-btn">
+                🏠 Tutup &amp; Kembali ke Halaman Pertama
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Fullscreen Theater Pop-Up Modal (95% Viewport) -->
+  <div class="theater-modal-backdrop" id="theater-modal" role="dialog" aria-modal="true" aria-labelledby="theater-modal-title">
+    <div class="theater-modal-box">
+      <div class="theater-header">
+        <div class="theater-title" id="theater-modal-title">🎬 Mode Teater Simulasi</div>
+        <button type="button" class="theater-close-btn" id="theater-close">✖ Tutup Teater</button>
+      </div>
+      <div class="theater-canvas-area">
+        <canvas id="theater-canvas" width="1280" height="720"></canvas>
+      </div>
+      <div class="theater-bottom-dock">
+        <div class="theater-narrator-text" id="theater-narrator">Narator Live Simulasi...</div>
+        <div class="btn-group" id="theater-extra-ops" style="display:none;">
+          <button type="button" class="sim-btn active-op" data-theater-sa="swap">🔥 Swap</button>
+          <button type="button" class="sim-btn" data-theater-sa="insertion">🔥 Insertion</button>
+          <button type="button" class="sim-btn" data-theater-sa="inversion">🔥 Inversion</button>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="sim-btn" id="theater-prev">⬅️ Sebelumnya</button>
+          <button type="button" class="sim-btn primary" id="theater-next">Langkah Berikutnya ➡️</button>
+          <button type="button" class="sim-btn" id="theater-auto">▶️ Auto Play</button>
+          <button type="button" class="sim-btn" id="theater-reset">🔄 Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Glossary Modal -->
+  <div class="glossary-modal-backdrop" id="glossary-modal" role="dialog" aria-modal="true" aria-labelledby="glossary-title">
+    <div class="glossary-modal-card">
+      <h3 class="glossary-modal-title" id="glossary-title">Istilah Teknis</h3>
+      <p class="glossary-modal-def" id="glossary-def"></p>
+      <div class="glossary-modal-analogy" id="glossary-analogy"></div>
+      <button type="button" class="glossary-close-btn" id="glossary-close">Mengerti, Lanjutkan! 👍</button>
+    </div>
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>

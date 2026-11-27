@@ -1,0 +1,1255 @@
+:root {
+    --font-display: 'Fredoka', cursive, sans-serif;
+    --font-body: 'Nunito', sans-serif;
+
+    /* Light Mode - GA-SA Garden & Fairy Light (More Vivid & Transparent Cards) */
+    --bg-base: #7dd3fc;
+    --card-bg: rgba(255, 255, 255, 0.58);
+    --card-solid: rgba(255, 255, 255, 0.72);
+    --card-border: rgba(255, 255, 255, 0.92);
+    --card-border-hover: #047857;
+    --card-shadow: 0 12px 28px rgba(15, 76, 58, 0.16);
+    --card-shadow-hover: 0 20px 38px rgba(15, 76, 58, 0.28);
+
+    --text-primary: #07261a;
+    --text-secondary: #133b2c;
+    --text-muted: #225441;
+    --text-inverse: #ffffff;
+
+    --hero-grad: linear-gradient(90deg, #14532D 0%, #16A34A 50%, #0284C7 100%);
+    --hero-sub-bg: rgba(255, 255, 255, 0.74);
+
+    --accent-primary: #059669;
+    --accent-primary-dark: #047857;
+    --accent-secondary: #ea580c;
+    --accent-blue: #1d4ed8;
+    --accent-purple: #6d28d9;
+    --accent-gold: #d97706;
+    --accent-red: #dc2626;
+
+    --chip-bg: rgba(255, 255, 255, 0.78);
+    --chip-border: #10b981;
+    --chip-text: #064e3b;
+
+    --nav-bg: rgba(255, 255, 255, 0.78);
+    --nav-border: rgba(255, 255, 255, 0.9);
+
+    --table-header: #047857;
+    --table-stripe: rgba(255, 255, 255, 0.52);
+    --table-cell-bg: rgba(255, 255, 255, 0.68);
+    --table-border: rgba(16, 185, 129, 0.45);
+    --table-row-hover: #fef08a;
+    --table-col-hover: #bae6fd;
+    --table-cell-hover: #86efac;
+
+    --deck-grad-1: linear-gradient(135deg, rgba(255, 255, 255, 0.74) 0%, rgba(167, 243, 208, 0.72) 100%);
+    --deck-grad-2: linear-gradient(135deg, rgba(255, 255, 255, 0.74) 0%, rgba(186, 230, 253, 0.72) 100%);
+    --deck-grad-3: linear-gradient(135deg, rgba(255, 255, 255, 0.74) 0%, rgba(254, 215, 170, 0.72) 100%);
+    --deck-grad-4: linear-gradient(135deg, rgba(255, 255, 255, 0.74) 0%, rgba(233, 213, 255, 0.72) 100%);
+
+    --canvas-frame-bg: #0f172a;
+    --canvas-frame-border: #334155;
+  }
+
+  [data-theme="dark"] {
+    /* Dark Mode - PSO-EO Firefly Night & Wind (Transparent Cards) */
+    --bg-base: #0b1324;
+    --card-bg: rgba(15, 25, 46, 0.62);
+    --card-solid: rgba(19, 32, 58, 0.74);
+    --card-border: rgba(96, 165, 250, 0.45);
+    --card-border-hover: #fbbf24;
+    --card-shadow: 0 14px 32px rgba(3, 7, 18, 0.55);
+    --card-shadow-hover: 0 22px 44px rgba(3, 7, 18, 0.8);
+
+    --text-primary: #ffffff;
+    --text-secondary: #f1f5f9;
+    --text-muted: #cbd5e1;
+    --text-inverse: #0b1324;
+
+    --hero-grad: linear-gradient(120deg, #fde047 0%, #38bdf8 52%, #e879f9 100%);
+    --hero-sub-bg: rgba(15, 23, 42, 0.62);
+
+    --accent-primary: #f5b942;
+    --accent-primary-dark: #d99b26;
+    --accent-secondary: #38bdf8;
+    --accent-blue: #3b82f6;
+    --accent-purple: #c084fc;
+    --accent-gold: #fbbf24;
+    --accent-red: #f87171;
+
+    --chip-bg: rgba(24, 39, 69, 0.78);
+    --chip-border: #60a5fa;
+    --chip-text: #ffffff;
+
+    --nav-bg: rgba(12, 20, 38, 0.82);
+    --nav-border: rgba(96, 165, 250, 0.35);
+
+    --table-header: #1e3a8a;
+    --table-stripe: rgba(20, 33, 61, 0.65);
+    --table-cell-bg: rgba(15, 25, 46, 0.72);
+    --table-border: rgba(96, 165, 250, 0.4);
+    --table-row-hover: rgba(250, 204, 21, 0.28);
+    --table-col-hover: rgba(56, 189, 248, 0.32);
+    --table-cell-hover: rgba(245, 158, 11, 0.55);
+
+    --deck-grad-1: linear-gradient(135deg, rgba(22, 36, 64, 0.76) 0%, rgba(28, 50, 88, 0.74) 100%);
+    --deck-grad-2: linear-gradient(135deg, rgba(22, 36, 64, 0.76) 0%, rgba(38, 37, 77, 0.74) 100%);
+    --deck-grad-3: linear-gradient(135deg, rgba(22, 36, 64, 0.76) 0%, rgba(24, 54, 74, 0.74) 100%);
+    --deck-grad-4: linear-gradient(135deg, rgba(22, 36, 64, 0.76) 0%, rgba(46, 34, 71, 0.74) 100%);
+
+    --canvas-frame-bg: #0e1726;
+    --canvas-frame-border: #3a5683;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    /* Wajib: Hapus seluruh text-shadow di seluruh halaman agar teks solid & tajam */
+    text-shadow: none !important;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    line-height: 1.72;
+    overflow-x: hidden;
+    transition: background-color 0.45s ease, color 0.35s ease;
+    position: relative;
+  }
+
+  /* Fullscreen Background Canvas */
+  #bg-world-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* Slim Top Navbar */
+  .top-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    background: var(--nav-bg);
+    border-bottom: 2px solid var(--nav-border);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .nav-brand {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.12rem;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .nav-scroll-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding: 2px 4px;
+  }
+
+  .nav-scroll-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-link {
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    background: var(--card-solid);
+    border: 2px solid var(--card-border);
+    padding: 6px 14px;
+    border-radius: 999px;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .nav-link:hover {
+    transform: translateY(-3px);
+    border-color: var(--card-border-hover);
+  }
+
+  .theme-toggle-btn {
+    flex-shrink: 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.88rem;
+    padding: 8px 15px;
+    border-radius: 999px;
+    border: 2px solid var(--accent-primary);
+    background: var(--accent-primary);
+    color: var(--text-inverse);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
+  }
+
+  .theme-toggle-btn:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+  }
+
+  .theme-toggle-btn:active {
+    transform: scale(0.95);
+  }
+
+  /* Main Container with generous breathing room */
+  .page-wrapper {
+    position: relative;
+    z-index: 2;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 36px 20px 100px;
+  }
+
+  /* Frameless Opening Hero (No White Block Card) */
+  .hero-opening {
+    padding: 32px 12px 48px;
+    margin-bottom: 44px;
+    text-align: center;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--chip-bg);
+    border: 2px solid var(--chip-border);
+    color: var(--chip-text);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.92rem;
+    padding: 6px 16px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+    backdrop-filter: blur(6px);
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4.4vw, 3.1rem);
+    font-weight: 700;
+    line-height: 1.18;
+    margin-bottom: 18px;
+    background: var(--hero-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0px 2px 0px rgba(15, 23, 42, 0.35));
+  }
+
+  .hero-subtitle {
+    display: inline-block;
+    font-size: 1.08rem;
+    color: var(--chip-text);
+    background: rgba(255, 255, 255, 0.32);
+    backdrop-filter: blur(px);
+    -webkit-backdrop-filter: blur(7px);
+    border: 2.5px solid #10b981;
+    border-radius: 20px;
+    padding: 14px 22px;
+    max-width: 780px;
+    margin: 0 auto 28px;
+    font-weight: 700;
+  }
+
+  [data-theme="dark"] .hero-subtitle {
+  color: #f8fafc;
+  background: rgba(15, 23, 42, 0.68);
+  border-color: #89beff;
+  }
+
+  .start-action-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 4px;
+  }
+
+  /* Blue Start Button with Pop-Up Glow on Hover */
+  .start-blue-btn {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.12rem;
+    padding: 14px 32px;
+    border-radius: 999px;
+    border: 2.5px solid #93c5fd;
+    background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 55%, #0284c7 100%);
+    color: #ffffff;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 10px 24px rgba(29, 78, 216, 0.35);
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, filter 0.2s ease;
+  }
+
+  .start-blue-btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    filter: brightness(1.08);
+    box-shadow: 0 0 28px rgba(59, 130, 246, 0.8), 0 14px 30px rgba(29, 78, 216, 0.45);
+  }
+
+  .start-blue-btn:active {
+    transform: translateY(-1px) scale(0.97);
+  }
+
+  /* Chapters Hidden Until "Ayo Kita Mulai" Is Clicked */
+  .chapters-journey-container {
+    display: none;
+  }
+
+  .chapters-journey-container.unlocked {
+    display: block;
+  }
+
+  /* Chapter Section Spacing */
+  .chapter-section {
+    margin-bottom: 72px;
+    scroll-margin-top: 82px;
+  }
+
+  /* Chapter Deck Card (Interactive Cover Card) */
+  .chapter-deck-wrapper {
+    perspective: 1200px;
+    margin-bottom: 24px;
+  }
+
+  .chapter-deck-card {
+  background: var(--deck-grad-1);
+  /* Hapus atau kecilkan backdrop-filter jika masih terlihat buram saat hover */
+  border: 3px solid var(--card-border);
+  border-radius: 28px;
+  padding: 36px 28px;
+  box-shadow: var(--card-shadow);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  opacity: 0;
+  transform: scale(0.86) translateY(32px);
+  will-change: transform, opacity;
+  transition:
+    opacity 0.55s ease,
+    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+    border-color 0.25s ease,
+    box-shadow 0.28s ease;
+  user-select: none;
+}
+
+.chapter-deck-card::after {
+  content: "";
+  position: absolute;
+  top: -30%;
+  left: -120%;
+  width: 55%;
+  height: 160%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 35%,
+    rgba(255, 255, 255, 0.65) 50%,
+    rgba(255, 255, 255, 0.08) 65%,
+    transparent 100%
+  );
+  transform: skewX(-22deg);
+  pointer-events: none;
+  opacity: 0;
+  will-change: left, opacity;
+}
+
+/* Kilau berulang otomatis tiap ~3.6 detik setelah kartu muncul */
+.chapter-deck-card.in-view::after {
+  opacity: 1;
+  animation: cardSheenLoop 6.5s ease-in-out infinite;
+}
+
+/* Saat disentuh kursor, kilau menyapu lebih cepat sekali */
+.chapter-deck-card:hover::after {
+  opacity: 1;
+  animation: cardSheenHover 2.2s ease-out;
+}
+
+@keyframes cardSheenLoop {
+  0% {
+    left: -120%;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  32% {
+    left: 160%;
+    opacity: 1;
+  }
+  33%, 100% {
+    left: 160%;
+    opacity: 0;
+  }
+}
+
+@keyframes cardSheenHover {
+  0% {
+    left: -120%;
+    opacity: 1;
+  }
+  100% {
+    left: 160%;
+    opacity: 1;
+  }
+}
+  
+
+  .chapter-deck-card[data-deck="2"] { background: var(--deck-grad-2); }
+  .chapter-deck-card[data-deck="3"] { background: var(--deck-grad-3); }
+  .chapter-deck-card[data-deck="4"] { background: var(--deck-grad-4); }
+
+  .chapter-deck-card.in-view {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+
+  .chapter-deck-card.in-view:hover {
+    transform: translateY(-6px) scale(1.01);
+    border-color: var(--card-border-hover);
+    box-shadow: var(--card-shadow-hover);
+  }
+
+  .chapter-deck-card.in-view:active {
+    transform: scale(0.97);
+  }
+
+  .chapter-deck-card.is-opened {
+    padding: 24px 28px;
+    border-style: solid;
+    border-color: var(--accent-primary);
+  }
+
+  .deck-corner-tag {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.88rem;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: var(--accent-primary);
+    color: var(--text-inverse);
+    margin-bottom: 12px;
+  }
+
+  .deck-icon-emblem {
+    font-size: 2.8rem;
+    line-height: 1.1;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .deck-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.45rem, 3vw, 2rem);
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+  }
+
+  .deck-desc {
+    font-size: 1.02rem;
+    color: var(--text-secondary);
+    max-width: 680px;
+    margin: 0 auto 18px;
+    font-weight: 700;
+  }
+
+  .deck-cta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.98rem;
+    padding: 10px 22px;
+    border-radius: 999px;
+    background: var(--card-solid);
+    border: 2px solid var(--accent-primary);
+    color: var(--text-primary);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+  }
+
+  .chapter-deck-card:hover .deck-cta-pill {
+    background: var(--accent-primary);
+    color: var(--text-inverse);
+    transform: scale(1.04);
+  }
+
+  /* Staggered Dealt Cards Container */
+  .chapter-content-tray {
+    display: none;
+    flex-direction: column;
+    gap: 28px;
+    margin-top: 24px;
+  }
+
+  .chapter-content-tray.revealed {
+    display: flex;
+  }
+
+  /* Transparent Interactive Card Styling */
+  .game-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 2.5px solid var(--card-border);
+    border-radius: 24px;
+    padding: 28px 26px;
+    box-shadow: var(--card-shadow);
+    opacity: 0;
+    transform: translateY(36px) scale(0.95);
+    transition:
+      opacity 0.48s ease,
+      transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+      border-color 0.24s ease,
+      box-shadow 0.26s ease;
+  }
+
+  .game-card.dealt {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .game-card.dealt:hover {
+    transform: translateY(-6px);
+    border-color: var(--card-border-hover);
+    box-shadow: var(--card-shadow-hover);
+  }
+
+  .game-card.dealt:active {
+    transform: translateY(-2px) scale(0.992);
+  }
+
+  .card-header-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+
+  .card-step-badge {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.86rem;
+    padding: 5px 13px;
+    border-radius: 999px;
+    background: var(--chip-bg);
+    border: 2px solid var(--chip-border);
+    color: var(--chip-text);
+  }
+
+  .card-title {
+    font-family: var(--font-display);
+    font-size: 1.38rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .card-body-text {
+    font-size: 1.02rem;
+    color: var(--text-secondary);
+    margin-bottom: 14px;
+    font-weight: 600;
+  }
+
+  .card-body-text strong {
+    color: var(--text-primary);
+    font-weight: 800;
+  }
+
+  /* Interactive Glossary Term Trigger */
+  .glossary-term {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--chip-bg);
+    border: 1.8px solid var(--chip-border);
+    color: var(--chip-text);
+    font-weight: 800;
+    font-size: 0.95em;
+    padding: 1px 9px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.18s ease;
+  }
+
+  .glossary-term:hover {
+    transform: translateY(-2px) scale(1.03);
+    background: var(--accent-primary);
+    border-color: var(--accent-primary);
+    color: var(--text-inverse);
+  }
+
+  .glossary-term:active {
+    transform: scale(0.95);
+  }
+
+  /* Grid of Workflow Cards */
+  .workflow-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+    margin-top: 16px;
+  }
+
+  .workflow-step-card {
+    background: var(--card-solid);
+    backdrop-filter: blur(6px);
+    border: 2px solid var(--card-border);
+    border-radius: 18px;
+    padding: 18px;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.22s ease, box-shadow 0.24s ease;
+  }
+
+  .workflow-step-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--card-border-hover);
+    box-shadow: var(--card-shadow);
+  }
+
+  .workflow-step-card:active {
+    transform: scale(0.97);
+  }
+
+  .wf-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: var(--accent-primary);
+    color: var(--text-inverse);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+  }
+
+  .wf-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.06rem;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .wf-desc {
+    font-size: 0.94rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
+    font-weight: 600;
+  }
+
+  /* Analogy Callout Box */
+  .analogy-box {
+    background: var(--chip-bg);
+    backdrop-filter: blur(6px);
+    border-left: 5px solid var(--accent-primary);
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    color: var(--text-primary);
+    font-size: 0.98rem;
+    font-weight: 600;
+  }
+
+  .analogy-box-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.04rem;
+    color: var(--chip-text);
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Simulation Stage Frame */
+  .sim-stage-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 3px solid var(--card-border);
+    border-radius: 26px;
+    padding: 24px;
+    box-shadow: var(--card-shadow);
+  }
+
+  .sim-top-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .sim-stage-title {
+    font-family: var(--font-display);
+    font-size: 1.26rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .theater-expand-btn {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.92rem;
+    padding: 9px 16px;
+    border-radius: 12px;
+    border: 2px solid var(--accent-secondary);
+    background: var(--accent-secondary);
+    color: #ffffff;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .theater-expand-btn:hover {
+    transform: translateY(-3px) scale(1.03);
+  }
+
+  .theater-expand-btn:active {
+    transform: scale(0.95);
+  }
+
+  .canvas-click-wrapper {
+    position: relative;
+    width: 100%;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 3px solid var(--canvas-frame-border);
+    background: var(--canvas-frame-bg);
+    cursor: pointer;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+  }
+
+  .canvas-click-wrapper:hover {
+    border-color: var(--card-border-hover);
+  }
+
+  .sim-canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .canvas-zoom-hint {
+    position: absolute;
+    bottom: 10px;
+    right: 12px;
+    background: #0f172a;
+    color: #ffffff;
+    border: 1.5px solid #475569;
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    pointer-events: none;
+  }
+
+  /* Simulation Controls Bar */
+  .sim-controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 2px dashed var(--card-border);
+  }
+
+  .btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .sim-btn {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.92rem;
+    padding: 9px 16px;
+    border-radius: 12px;
+    border: 2px solid var(--card-border);
+    background: var(--card-solid);
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .sim-btn:hover {
+    transform: translateY(-3px);
+    border-color: var(--card-border-hover);
+  }
+
+  .sim-btn:active {
+    transform: scale(0.95);
+  }
+
+  .sim-btn.primary {
+    background: var(--accent-primary);
+    border-color: var(--accent-primary);
+    color: var(--text-inverse);
+  }
+
+  .sim-btn.active-op {
+    background: var(--accent-secondary);
+    border-color: var(--accent-secondary);
+    color: #ffffff;
+  }
+
+  /* Live Narrator & Detailed Explanation Below Canvas */
+  .sim-detail-panel {
+    margin-top: 18px;
+    background: var(--card-solid);
+    backdrop-filter: blur(6px);
+    border: 2px solid var(--card-border);
+    border-radius: 16px;
+    padding: 18px 20px;
+  }
+
+  .sim-step-indicator {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--accent-primary);
+    margin-bottom: 6px;
+  }
+
+  .sim-explanation-text {
+    font-size: 0.98rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+    font-weight: 600;
+  }
+
+  /* Binary Matrix & Data Tables with Row & Column Hover Highlight */
+  .data-table-wrap {
+    overflow-x: auto;
+    margin-top: 16px;
+    border-radius: 14px;
+    border: 2px solid var(--table-border);
+    background: var(--card-solid);
+  }
+
+  .clean-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.94rem;
+  }
+
+  .clean-table th {
+    background: var(--table-header);
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-align: left;
+    padding: 12px 14px;
+    transition: background-color 0.16s ease;
+  }
+
+  .clean-table td {
+    padding: 11px 14px;
+    border-top: 1.5px solid var(--table-border);
+    background: var(--table-cell-bg);
+    color: var(--text-primary);
+    font-weight: 700;
+    transition: background-color 0.14s ease, transform 0.14s ease;
+  }
+
+  .clean-table tbody tr:nth-child(even) td {
+    background: var(--table-stripe);
+  }
+
+  /* Column hover across entire column */
+  .clean-table td.col-hovered {
+    background: var(--table-col-hover) !important;
+  }
+
+  /* Full row hover when pointer touches row */
+  .clean-table tbody tr:hover td {
+    background: var(--table-row-hover) !important;
+  }
+
+  /* Exact cell under cursor stands out most clearly */
+  .clean-table tbody tr:hover td:hover,
+  .clean-table td.col-hovered:hover {
+    background: var(--table-cell-hover) !important;
+    outline: 2px solid var(--accent-primary);
+    outline-offset: -2px;
+  }
+
+  .bit-one {
+    display: inline-block;
+    background: var(--accent-primary);
+    color: var(--text-inverse);
+    font-family: var(--font-display);
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 6px;
+  }
+
+  .bit-zero {
+    display: inline-block;
+    color: var(--text-muted);
+    font-weight: 700;
+    padding: 2px 10px;
+  }
+
+  /* Bab 1 Mini Interactive Playground */
+  .mini-sandbox-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  .mini-vm-box {
+    background: var(--card-solid);
+    backdrop-filter: blur(6px);
+    border: 2.5px solid var(--card-border);
+    border-radius: 16px;
+    padding: 16px;
+  }
+
+  .mini-task-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--chip-bg);
+    border: 2px solid var(--chip-border);
+    color: var(--chip-text);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 6px 12px;
+    border-radius: 10px;
+    margin: 4px;
+    cursor: pointer;
+    transition: transform 0.18s ease;
+  }
+
+  .mini-task-chip:hover {
+    transform: translateY(-2px);
+  }
+
+  /* Winner Banner in Bab 4 */
+  .winner-trophy-card {
+    background: var(--chip-bg);
+    border: 3px solid var(--accent-gold);
+    border-radius: 22px;
+    padding: 24px;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .winner-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #f59e0b;
+    color: #0f172a;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 6px 16px;
+    border-radius: 999px;
+    width: fit-content;
+  }
+
+  /* Theater Fullscreen Modal (95% Viewport) */
+  .theater-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(6, 11, 22, 0.86);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+  }
+
+  .theater-modal-backdrop.open {
+    display: flex;
+  }
+
+  .theater-modal-box {
+    width: 95vw;
+    height: 94vh;
+    max-width: 1440px;
+    background: var(--card-solid);
+    border: 3px solid var(--accent-primary);
+    border-radius: 24px;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    overflow: hidden;
+  }
+
+  .theater-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .theater-title {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .theater-close-btn {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.92rem;
+    padding: 7px 16px;
+    border-radius: 10px;
+    border: 2px solid var(--accent-red);
+    background: var(--accent-red);
+    color: #ffffff;
+    cursor: pointer;
+  }
+
+  .theater-canvas-area {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0d1522;
+    border-radius: 16px;
+    border: 2px solid var(--canvas-frame-border);
+    overflow: hidden;
+  }
+
+  #theater-canvas {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: 100%;
+    aspect-ratio: 16 / 9;
+    display: block;
+  }
+
+  .theater-bottom-dock {
+    flex-shrink: 0;
+    background: var(--chip-bg);
+    border: 2px solid var(--chip-border);
+    border-radius: 14px;
+    padding: 10px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .theater-narrator-text {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    flex: 1 1 360px;
+  }
+
+  /* Glossary Pop-up Modal */
+  .glossary-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 250;
+    background: rgba(6, 11, 22, 0.85);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .glossary-modal-backdrop.open {
+    display: flex;
+  }
+
+  .glossary-modal-card {
+  background: #ffffff; 
+  color: #0f172a;
+  border: 3px solid var(--accent-primary);
+  border-radius: 22px;
+  max-width: 480px;
+  width: 100%;
+  padding: 26px;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
+  animation: popModal 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+[data-theme="dark"] .glossary-modal-card {
+  background: #0f172a; 
+  color: #f8fafc;
+}
+
+  @keyframes popModal {
+    from { opacity: 0; transform: scale(0.86); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .glossary-modal-title {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+  }
+
+  .glossary-modal-def {
+    font-size: 0.98rem;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+  }
+
+.glossary-modal-analogy {
+  background: #ecfdf5;
+  color: #064e3b;
+  border-left: 4px solid var(--accent-primary);
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 0.94rem;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+[data-theme="dark"] .glossary-modal-analogy {
+  background: #1e293b;
+  color: #fde68a;
+}
+
+  .glossary-close-btn {
+    width: 100%;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.98rem;
+    padding: 10px;
+    border-radius: 12px;
+    border: none;
+    background: var(--accent-primary);
+    color: var(--text-inverse);
+    cursor: pointer;
+  }
+
+  /* Bibliography List */
+  .bib-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .bib-item {
+    background: var(--card-solid);
+    backdrop-filter: blur(6px);
+    border: 2px solid var(--card-border);
+    border-radius: 14px;
+    padding: 14px 18px;
+    font-size: 0.94rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+    transition: transform 0.22s ease, border-color 0.22s ease;
+  }
+
+  .bib-item:hover {
+    transform: translateY(-4px);
+    border-color: var(--card-border-hover);
+  }
+
+  .bib-item strong {
+    color: var(--text-primary);
+  }
+
+  .finish-chapter-bar {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 2px dashed var(--card-border);
+  display: flex;
+  justify-content: center;
+}
+
+.close-journey-btn {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  padding: 13px 28px;
+  border-radius: 999px;
+  border: 2.5px solid var(--accent-primary);
+  background: var(--accent-primary);
+  color: var(--text-inverse);
+  cursor: pointer;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
+}
+
+.close-journey-btn:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+}
+
+.close-journey-btn:active {
+  transform: scale(0.96);
+}
+
+  @media (max-width: 680px) {
+    .hero-opening { padding: 20px 6px 36px; }
+    .game-card { padding: 22px 16px; }
+    .sim-stage-card { padding: 16px 14px; }
+    .chapter-deck-card { padding: 28px 18px; }
+    .theater-modal-box { padding: 12px; height: 95vh; }
+  }
