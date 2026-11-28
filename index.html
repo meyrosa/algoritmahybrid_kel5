@@ -545,7 +545,7 @@
             </p>
             <div class="analogy-box">
               <div class="analogy-box-title">🐦 Analogi Kawanan Burung &amp; Inspektur Pelatuk</div>
-              Bayangkan sekawanan burung terbang mencari lembah paling subur. <strong>PSO</strong> membuat setiap burung menyesuaikan arah terbangnya berdasarkan pengalaman terbaik pribadinya (<code>pBest</code>) dan pemimpin kawanan (<code>gBest</code>). Namun, saat seluruh kawanan terjebak di lembah yang macet, <strong>Inspektur Pelatuk EO</strong> turun memeriksa setiap sarang VM, mencari <strong>sarang yang paling penuh sesak (fitness lokal terburuk)</strong>, lalu mematuk satu balok tugas dari sana dan memindahkannya ke VM yang lebih longgar!
+              Bayangkan sekawanan burung mencari lembah paling dalam <strong></strong>(makespan terkecil)</strong>. Setiap burung membawa satu rencana jadwal lengkap, dan arah terbangnya dipengaruhi pengalaman terbaiknya sendiri <code>(pBest)</code> serta burung terbaik kawanan <code>(gBest)</code>. PSO cepat menemukan area yang bagus, tetapi kawanan mudah berkumpul di lembah yang kurang dalam. Karena itu, setiap beberapa putaran (INV), <strong>Pelatuk EO</strong> turun memeriksa tiap burung: ia mencari bagian jadwal yang paling lemah (di simulasi: VM yang paling penuh), mencoba memindahkan satu tugasnya, dan hanya menyimpan perubahan itu kalau makespan membaik.
             </div>
 
             <div class="workflow-grid">
@@ -567,14 +567,14 @@
                 <div class="wf-num">3</div>
                 <div class="wf-title">Fase PSO (Kecepatan &amp; Transfer Biner)</div>
                 <div class="wf-desc">
-                  Perbarui vektor kecepatan berdasarkan <code>pBest</code> dan <code>gBest</code>, lalu petakan kembali ke posisi biner (0/1) melalui fungsi transfer probabilistik.
+                  Perbarui vektor kecepatan dari kecepatan sebelumnya (inertia), pBest, dan gBest, lalu petakan kembali ke posisi biner (0/1) melalui fungsi transfer probabilistik. Langkah 2-3 diulang setiap iterasi.
                 </div>
               </div>
               <div class="workflow-step-card">
                 <div class="wf-num">4</div>
                 <div class="wf-title">Fase EO (Fitness Lokal &amp; Power-Law)</div>
                 <div class="wf-desc">
-                  Hitung <em>fitness lokal</em> tiap VM, urutkan dari beban terburuk, pilih <strong>VM paling overload</strong> via distribusi <em>power-law</em>, lalu mutasikan tugasnya ke VM lebih longgar sebelum menghasilkan output <code>gBest</code>.
+                  Hitung fitness lokal tiap VM dan urutkan dari yang terburuk. Pilih satu VM lewat distribusi power-law (VM paling overload paling berpeluang terpilih), lalu pindahkan satu tugasnya ke VM lain, dalam simulasi ini ke VM yang lebih longgar.
                 </div>
               </div>
             </div>

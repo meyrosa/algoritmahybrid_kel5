@@ -512,8 +512,8 @@
     },
     binarymatrix: {
       title: '🔢 Matriks Biner (Task × VM)',
-      def: 'Representasi jadwal dalam bentuk tabel N baris (Tugas) × M kolom (VM) berisi angka 0 dan 1. Angka 1 pada baris i dan kolom j berarti Tugas i dikerjakan oleh VM j.',
-      analogy: '📋 Analogi: Daftar absensi piket kelas di mana setiap nama siswa hanya boleh dicentang (1) pada satu hari tugas.'
+      def: 'Representasi jadwal dalam bentuk tabel N baris (Tugas) × M kolom (VM) berisi angka 0 dan 1. Angka 1 pada baris i dan kolom j berarti Tugas i dikerjakan oleh VM j. Setiap baris hanya punya tepat satu angka 1 (satu tugas dikerjakan satu VM), sedangkan satu kolom boleh punya banyak angka 1 (satu VM boleh mengerjakan banyak tugas). Contoh: baris T3 = [1, 0, 0] artinya T3 dikerjakan VM-1.',
+      analogy: '📋 📦 Analogi: Daftar pembagian paket ke kurir. Setiap paket (baris) wajib dicentang pada tepat satu kurir (kolom), tapi satu kurir boleh membawa banyak paket. Kurir motor (VM cepat) bisa mengantar lebih banyak paket daripada kurir sepeda (VM lambat), jadi cara membagi paket sangat menentukan kapan semua paket sampai.'
     },
     slidingwindow: {
       title: '🪟 Variable-Length Sliding Window',
