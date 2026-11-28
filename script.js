@@ -513,7 +513,22 @@
     binarymatrix: {
       title: '🔢 Matriks Biner (Task × VM)',
       def: 'Representasi jadwal dalam bentuk tabel N baris (Tugas) × M kolom (VM) berisi angka 0 dan 1. Angka 1 pada baris i dan kolom j berarti Tugas i dikerjakan oleh VM j. Setiap baris hanya punya tepat satu angka 1 (satu tugas dikerjakan satu VM), sedangkan satu kolom boleh punya banyak angka 1 (satu VM boleh mengerjakan banyak tugas). Contoh: baris T3 = [1, 0, 0] artinya T3 dikerjakan VM-1.',
-      analogy: '📋 📦 Analogi: Daftar pembagian paket ke kurir. Setiap paket (baris) wajib dicentang pada tepat satu kurir (kolom), tapi satu kurir boleh membawa banyak paket. Kurir motor (VM cepat) bisa mengantar lebih banyak paket daripada kurir sepeda (VM lambat), jadi cara membagi paket sangat menentukan kapan semua paket sampai.'
+      analogy: '📦 Analogi: Daftar pembagian paket ke kurir. Setiap paket (baris) wajib dicentang pada tepat satu kurir (kolom), tapi satu kurir boleh membawa banyak paket. Kurir motor (VM cepat) bisa mengantar lebih banyak paket daripada kurir sepeda (VM lambat), jadi cara membagi paket sangat menentukan kapan semua paket sampai.'
+    },
+    transfer: {
+      title: '🎲 Fungsi Transfer',
+      def: 'Pada PSO biner, kecepatan v berupa bilangan riil, sedangkan posisi harus 0 atau 1. Fungsi transfer mengubah v menjadi peluang. Pada tipe V-shaped, peluang membalik bit = |tanh(v)|: makin besar |v|, makin besar peluang bit berubah; kalau v ≈ 0, bit hampir tidak berubah.',
+      analogy: '🎲 Analogi: Dadu bermuatan. Makin kuat tarikan pBest dan gBest, makin besar peluang dadu menyuruh sebuah bit berubah.'
+    },
+    eokomponen: {
+      title: '🧩 Komponen & Fitness Lokal (EO)',
+      def: 'EO memandang sebuah solusi sebagai kumpulan komponen (pada penjadwalan: tugas-tugas). Fitness sebuah komponen dinilai dari seberapa besar nilai objektif berubah jika komponen itu dimutasi. Komponen terburuk dimutasi, dan hasilnya diterima jika solusi menjadi lebih baik.',
+      analogy: '🔨 Analogi: Memeriksa tim kerja satu per satu dan bertanya, "Kalau orang ini ditukar posisinya, hasil tim membaik berapa?" Orang yang paling bikin tim membaik saat dipindah adalah yang paling salah tempat.'
+    },
+    inv: {
+      title: '⏲️ INV (Interval Pemanggilan EO)',
+      def: 'INV adalah jumlah iterasi PSO di antara dua pemanggilan EO. EO dijalankan setiap INV iterasi, bukan di setiap iterasi, supaya PSO tetap cepat sementara EO sesekali mengguncang kawanan.',
+      analogy: '🧹 Analogi: Pemeriksaan kebersihan kelas yang dilakukan tiap beberapa hari, bukan setiap menit.'
     },
     slidingwindow: {
       title: '🪟 Variable-Length Sliding Window',
@@ -936,120 +951,128 @@
   }
 
   /* =========================================================================
-     7. SIMULATION 1: HYBRID PSO-EO (WITH LIVE BINARY MATRIX)
+     7. SIMULATION 1: HYBRID PSO-EO
+        Satu burung = satu partikel = satu jadwal lengkap (Matriks Biner N x M).
+        Tumpukan VM di sisi kanan = tampilan jadwal gBest (jadwal terbaik kawanan).
      ========================================================================= */
   const psoSpeeds = [2.0, 1.0, 0.5];
+  const psoTasks = [
+    { id: 'T1', w: 4 }, { id: 'T2', w: 6 }, { id: 'T3', w: 8 },
+    { id: 'T4', w: 4 }, { id: 'T5', w: 6 }, { id: 'T6', w: 8 }
+  ];
+
+  function psoLoads(sched) {
+    const L = [0, 0, 0];
+    sched.forEach((vm, i) => { L[vm] += psoTasks[i].w / psoSpeeds[vm]; });
+    return L;
+  }
+  function psoMakespan(sched) { return Math.max(...psoLoads(sched)); }
+  function psoStacksOf(sched) {
+    const st = [[], [], []];
+    sched.forEach((vm, i) => st[vm].push(psoTasks[i]));
+    return st;
+  }
+
+  // Jadwal = array indeks VM (0..2) untuk T1..T6
+  const PSO_EO_BASE = [0, 0, 0, 1, 1, 0];   // jadwal 13.0s (konvergen)
+  const PSO_EO_NEW  = [2, 0, 0, 1, 1, 0];   // T1 dipindah ke VM-3 -> 11.0s
+  const PSO_EO_TRIAL_VM = [2, 2, 1, 2, 2, 1]; // VM tujuan uji coba tiap tugas (contoh)
+  const PSO_LAND_T = 2.0;                   // detik: T1 mendarat di langkah 5
+
   const psoSteps = [
     {
-      title: 'Langkah 1: Inisialisasi Populasi & Matriks Biner Awal',
-      desc: 'Enam paket tugas (T1–T6) didistribusikan awal ke tiga VM sesuai Matriks Biner (Task × VM). VM-1 dan VM-3 terlalu padat sehingga garis TARGET MAKESPAN berada di puncak 16.0 detik.',
-      narrator: '🐦 Kawanan partikel PSO memulai pencarian dengan Matriks Biner awal — Makespan masih tinggi: 16.0s!',
-      stacks: [
-        [{ id: 'T1', w: 4 }, { id: 'T2', w: 6 }, { id: 'T3', w: 8 }],
-        [{ id: 'T4', w: 4 }, { id: 'T5', w: 6 }],
-        [{ id: 'T6', w: 8 }]
-      ],
-      delta: null,
-      tractorBeam: false,
-      eoPeck: false
+      title: 'Langkah 1: Inisialisasi — 3 Partikel, 3 Jadwal Acak',
+      desc: 'Setiap burung (partikel) membawa satu jadwal lengkap berbentuk Matriks Biner 6 tugas × 3 VM. Makespan tiap jadwal adalah nilai fitness-nya: P1 = 16.0s, P2 = 22.0s, P3 = 18.0s. Yang terkecil (P1) menjadi gBest dan ditampilkan sebagai tumpukan VM di sisi kanan.',
+      narrator: '🐦 Tiga burung = tiga jadwal acak. Makespan terkecil (P1, 16.0s) menjadi gBest ★',
+      particles: [[0, 0, 0, 1, 1, 2], [0, 2, 1, 0, 1, 1], [1, 1, 0, 2, 0, 1]],
+      gIdx: 0, panel: 'init', delta: null, inspector: null
     },
     {
-      title: 'Langkah 2: Fase PSO — Kawanan Terbang Menuju gBest & Menembak Sinar Traktor',
-      desc: 'Partikel burung memperbarui kecepatan menuju gBest, memetakan fungsi transfer ke Matriks Biner baru, dan menembakkan sinar traktor untuk memindahkan tugas berat T6 dari VM-3 yang lambat menuju VM-1.',
-      narrator: '⚡ Fase PSO: Sinar traktor gBest menarik balok berat T6 dari VM-3 (0.5x) ke VM-1 (2x)! Makespan turun -3.0s!',
-      stacks: [
-        [{ id: 'T1', w: 4 }, { id: 'T2', w: 6 }, { id: 'T3', w: 8 }, { id: 'T6', w: 8 }],
-        [{ id: 'T4', w: 4 }, { id: 'T5', w: 6 }],
-        []
-      ],
-      delta: '-3.0s! (13.0s)',
-      tractorBeam: true,
-      eoPeck: false
+      title: 'Langkah 2: Fase PSO — Partikel Terbang Mengikuti pBest & gBest',
+      desc: 'Tiap partikel memperbarui kecepatan dari kecepatan sebelumnya (inertia), pBest, dan gBest, lalu fungsi transfer mengubahnya menjadi bit 0/1 yang baru. Sel yang berubah menyala kuning. P3 kebetulan menemukan jadwal 13.0s sehingga menjadi gBest baru (T6 pindah dari VM-3 ke VM-1). Tumpukan di kanan hanya menampilkan jadwal gBest, bukan burung yang memindahkan tugas.',
+      narrator: '⚡ Fase PSO: matriks tiap partikel berubah. P3 menemukan jadwal 13.0s → gBest baru ★ (-3.0s)',
+      particles: [[0, 0, 0, 1, 1, 2], [0, 0, 0, 0, 1, 0], [0, 0, 0, 1, 1, 0]],
+      gIdx: 0, gAfter: 2, gSwitchT: 1.8, panel: 'pull', delta: '-3.0s! (13.0s)', inspector: null
     },
     {
-      title: 'Langkah 3: Terjebak Local Optimum — VM-1 Overload (13.0s)',
-      desc: 'Kawanan PSO mulai berkumpul di satu titik (konvergensi dini), menyisakan VM-1 menanggung 4 tugas sekaligus (13.0s) sementara VM-3 kosong melompong.',
-      narrator: '⚠️ Jebakan Local Optimum! VM-1 menumpuk 13.0s sementara VM-3 kosong. Memanggil Inspektur EO!',
-      stacks: [
-        [{ id: 'T1', w: 4 }, { id: 'T2', w: 6 }, { id: 'T3', w: 8 }, { id: 'T6', w: 8 }],
-        [{ id: 'T4', w: 4 }, { id: 'T5', w: 6 }],
-        []
-      ],
-      delta: null,
-      tractorBeam: false,
-      eoPeck: 'swoop'
+      title: 'Langkah 3: Kawanan Berkumpul — Iterasi ke-INV, EO Dipanggil',
+      desc: 'Setelah beberapa putaran semua partikel menyerupai gBest (konvergensi dini): selisih terhadap pBest dan gBest ≈ 0, sehingga kecepatan memudar dan PSO macet di 13.0s. VM-1 menumpuk 4 tugas sementara VM-3 kosong. Karena iterasi sudah kelipatan INV, prosedur EO dijalankan.',
+      narrator: '⚠️ Semua jadwal sudah sama → PSO macet di 13.0s. Iterasi ke-INV tiba: Inspektur EO dipanggil!',
+      particles: [PSO_EO_BASE, PSO_EO_BASE, PSO_EO_BASE],
+      gIdx: 2, panel: 'converge', delta: null, inspector: 'arrive'
     },
     {
-      title: 'Langkah 4: Fase EO — Inspektur Pelatuk Menyambar Balok dari VM Terburuk',
-      desc: 'Extremal Optimization (EO) menghitung fitness lokal tiap VM, mengidentifikasi VM-1 sebagai komponen paling overload (power-law), lalu mematuk balok T1 (4u) dan menerbangkannya melengkung menuju VM-3.',
-      narrator: '🦅 Inspektur EO menukik menyambar balok T1 dari VM-1 dan menerbangkannya melengkung ke VM-3!',
-      stacks: [
-        [{ id: 'T2', w: 6 }, { id: 'T3', w: 8 }, { id: 'T6', w: 8 }],
-        [{ id: 'T4', w: 4 }, { id: 'T5', w: 6 }],
-        []
-      ],
-      delta: null,
-      tractorBeam: false,
-      eoPeck: 'carry'
+      title: 'Langkah 4: Fase EO — Uji "Bagaimana Kalau Tugas Ini Dipindah?"',
+      desc: 'EO memperlakukan tiap tugas sebagai satu komponen. Tiap komponen dicoba dimutasi sendirian (dipindah ke VM lain), lalu makespan barunya dihitung. Komponen terburuk adalah yang paling "salah tempat", yaitu yang jika dipindah paling menurunkan makespan: T1 (13.0s menjadi 11.0s). Catatan: VM tujuan uji coba di sini dipilih agar mudah dilihat; pada algoritma aslinya mutasi bersifat acak.',
+      narrator: '🔎 Inspektur EO mencoba memindahkan tiap tugas satu per satu. T1 paling "salah tempat": kalau pindah, makespan jadi 11.0s!',
+      particles: [PSO_EO_BASE, PSO_EO_BASE, PSO_EO_BASE],
+      gIdx: 2, panel: 'whatif', delta: null, inspector: 'scan', highlight: 'T1'
     },
     {
-      title: 'Langkah 5: Jadwal Global Optimum gBest Tercapai (11.0s)!',
-      desc: 'Balok T1 mendarat mulus di VM-3 (8.0s). Seluruh beban kini merata [11.0s, 10.0s, 8.0s], garis TARGET MAKESPAN turun menjadi 11.0 detik, dan Matriks Biner gBest dikunci sebagai output akhir.',
-      narrator: '🏆 Sukses! Balok T1 mendarat di VM-3. Target Makespan turun menjadi 11.0s (-5.0s total)!',
-      stacks: [
-        [{ id: 'T2', w: 6 }, { id: 'T3', w: 8 }, { id: 'T6', w: 8 }],
-        [{ id: 'T4', w: 4 }, { id: 'T5', w: 6 }],
-        [{ id: 'T1', w: 4 }]
-      ],
-      delta: '-2.0s! (11.0s)',
-      tractorBeam: false,
-      eoPeck: 'done'
+      title: 'Langkah 5: Mutasi T1 & Terima Jika Lebih Baik',
+      desc: 'T1 dipindahkan dari VM-1 ke VM-3. Makespan baru (11.0s) lebih kecil dari sebelumnya (13.0s), maka perubahan diterima dan menjadi gBest baru. Jika tidak membaik, jadwal dibiarkan seperti semula. Untuk contoh kecil ini, 11.0s memang yang terkecil dari seluruh 729 kemungkinan jadwal.',
+      narrator: '🏆 T1 pindah ke VM-3 → makespan turun 13.0s → 11.0s (-2.0s). Perubahan diterima, gBest baru!',
+      particles: [PSO_EO_BASE, PSO_EO_BASE, PSO_EO_BASE],
+      gIdx: 2, eoFrom: PSO_EO_BASE, eoTo: PSO_EO_NEW, panel: 'accept',
+      delta: '-2.0s! (11.0s)', inspector: 'carry', highlight: 'T1'
+    },
+    {
+      title: 'Langkah 6: PSO Lanjut — Siklus Diulang Sampai Selesai',
+      desc: 'Partikel lain kini ditarik ke gBest yang baru (11.0s), jadi PSO kembali bekerja cepat. Tiap INV iterasi EO menyela lagi. Setelah iterasi maksimum tercapai, gBest dikeluarkan sebagai jadwal akhir.',
+      narrator: '🔁 PSO dan EO bergantian sampai iterasi maksimum. Keluaran akhir: gBest = 11.0s',
+      particles: [PSO_EO_NEW, [2, 0, 0, 1, 0, 0], PSO_EO_NEW],
+      gIdx: 2, panel: 'resume', delta: null, inspector: null
     }
   ];
 
   let psoStepIdx = 0;
+  let psoShownIdx = 0;
+  let psoPrevIdx = 0;
+  let psoStepStart = (typeof performance !== 'undefined' ? performance.now() : 0);
   let psoAutoTimer = null;
+
+  // Jadwal akhir (setelah animasi selesai) milik partikel p pada langkah s
+  function psoFinalSched(stepIdx, p) {
+    const st = psoSteps[stepIdx];
+    if (st.eoTo && p === st.gIdx) return st.eoTo;
+    return st.particles[p];
+  }
+  function psoFinalG(stepIdx) {
+    const st = psoSteps[stepIdx];
+    return st.gAfter !== undefined ? st.gAfter : st.gIdx;
+  }
 
   function updatePsoMatrixTable() {
     const tbody = document.getElementById('pso-matrix-body');
     const table = document.getElementById('pso-matrix-table');
     if (!tbody) return;
-    const step = psoSteps[psoStepIdx];
-    const allTasks = [
-      { id: 'T1', w: 4 },
-      { id: 'T2', w: 6 },
-      { id: 'T3', w: 8 },
-      { id: 'T4', w: 4 },
-      { id: 'T5', w: 6 },
-      { id: 'T6', w: 8 }
-    ];
-
-    tbody.innerHTML = allTasks.map(task => {
-      let assignedVm = -1;
-      step.stacks.forEach((st, idx) => {
-        if (st.some(x => x.id === task.id)) assignedVm = idx;
-      });
-      if (assignedVm === -1 && step.eoPeck === 'carry' && task.id === 'T1') {
-        assignedVm = 2;
-      }
+    const cur = psoFinalSched(psoStepIdx, psoFinalG(psoStepIdx));
+    const prev = psoShownIdx === psoPrevIdx ? null : psoFinalSched(psoPrevIdx, psoFinalG(psoPrevIdx));
+    tbody.innerHTML = psoTasks.map((task, i) => {
+      const vm = cur[i];
       const cols = [0, 1, 2].map(v =>
-        v === assignedVm
+        v === vm
           ? `<td><span class="bit-one">1</span></td>`
           : `<td><span class="bit-zero">0</span></td>`
       ).join('');
-      const vmLabel = assignedVm >= 0 ? `VM-${assignedVm + 1}` : 'Dalam Penerbangan EO';
+      const moved = prev && prev[i] !== vm;
+      const label = moved
+        ? `VM-${vm + 1} (pindah dari VM-${prev[i] + 1})`
+        : `VM-${vm + 1}`;
       return `<tr>
         <td><strong>${task.id}</strong></td>
         <td>${task.w} MI</td>
         ${cols}
-        <td><strong>${vmLabel}</strong></td>
+        <td><strong>${label}</strong></td>
       </tr>`;
     }).join('');
-
     if (table) bindTableHoverHighlights(table);
   }
 
   function updatePsoUI() {
+    psoPrevIdx = psoShownIdx;
+    psoShownIdx = psoStepIdx;
+    psoStepStart = performance.now();
     const step = psoSteps[psoStepIdx];
     document.getElementById('pso-step-badge').textContent = `Langkah ${psoStepIdx + 1} / ${psoSteps.length}`;
     document.getElementById('pso-detail-title').textContent = step.title;
@@ -1057,79 +1080,364 @@
     updatePsoMatrixTable();
   }
 
+  function wrapLines(ctx, text, maxW) {
+    const words = text.split(' ');
+    const lines = [];
+    let cur = '';
+    words.forEach(w => {
+      const test = cur ? cur + ' ' + w : w;
+      if (ctx.measureText(test).width > maxW && cur) { lines.push(cur); cur = w; }
+      else cur = test;
+    });
+    if (cur) lines.push(cur);
+    return lines;
+  }
+
+  function drawWrappedBanner(ctx, W, H, text) {
+    const boxH = 54;
+    const boxY = H - boxH - 10;
+    drawRoundedRect(ctx, 18, boxY, W - 36, boxH, 12);
+    ctx.fillStyle = '#fefce8';
+    ctx.fill();
+    ctx.strokeStyle = '#eab308';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+    ctx.fillStyle = '#0f172a';
+    ctx.font = '700 14px "Nunito", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    const lines = wrapLines(ctx, text, W - 80).slice(0, 2);
+    const lh = 19;
+    const startY = boxY + boxH / 2 - ((lines.length - 1) * lh) / 2;
+    lines.forEach((ln, i) => ctx.fillText(ln, W / 2, startY + i * lh));
+  }
+
+  // Kartu mini Matriks Biner milik satu partikel
+  function drawParticleCard(ctx, cx, top, sched, flashAges, title, isG, t) {
+    const w = 132, h = 152;
+    const x = cx - w / 2;
+    drawRoundedRect(ctx, x, top, w, h, 12);
+    ctx.fillStyle = '#16233d';
+    ctx.fill();
+    ctx.strokeStyle = isG ? '#facc15' : '#475569';
+    ctx.lineWidth = isG ? 3.5 : 2;
+    ctx.stroke();
+
+    ctx.font = '700 10px "Fredoka", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#94a3b8';
+    for (let j = 0; j < 3; j++) {
+      ctx.fillText(`VM${j + 1}`, x + 30 + j * 33 + 16.5, top + 11);
+    }
+    for (let i = 0; i < 6; i++) {
+      const ry = top + 22 + i * 21;
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '700 11px "Fredoka", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(psoTasks[i].id, x + 15, ry + 9);
+      for (let j = 0; j < 3; j++) {
+        const bx = x + 30 + j * 33 + 2;
+        const on = sched[i] === j;
+        drawRoundedRect(ctx, bx, ry, 29, 18, 5);
+        ctx.fillStyle = on ? TASK_COLORS[psoTasks[i].id] : '#0f172a';
+        ctx.fill();
+        const age = flashAges ? flashAges[i] : -1;
+        if (on && age >= 0 && age < 1.6) {
+          const pulse = 0.5 + 0.5 * Math.sin(age * 10);
+          ctx.strokeStyle = `rgba(250, 204, 21, ${0.55 + 0.45 * pulse})`;
+          ctx.lineWidth = 3;
+          ctx.stroke();
+        } else {
+          ctx.strokeStyle = on ? '#ffffff' : '#334155';
+          ctx.lineWidth = on ? 1.5 : 1;
+          ctx.stroke();
+        }
+        ctx.fillStyle = on ? '#ffffff' : '#475569';
+        ctx.font = '700 11px "Fredoka", sans-serif';
+        ctx.fillText(on ? '1' : '0', bx + 14.5, ry + 9.5);
+      }
+    }
+    const ms = psoMakespan(sched);
+    ctx.fillStyle = isG ? '#facc15' : '#e2e8f0';
+    ctx.font = '700 13px "Fredoka", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(`${title} · ${ms.toFixed(1)}s${isG ? ' ★' : ''}`, cx, top + h + 16);
+  }
+
+  function drawPullArrow(ctx, x1, y1, x2, y2, t) {
+    ctx.save();
+    ctx.strokeStyle = '#38bdf8';
+    ctx.lineWidth = 3;
+    ctx.setLineDash([8, 6]);
+    ctx.lineDashOffset = -t * 40;
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.quadraticCurveTo((x1 + x2) / 2, Math.min(y1, y2) - 34, x2, y2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    const ang = Math.atan2(y2 - (Math.min(y1, y2) - 34), x2 - (x1 + x2) / 2);
+    ctx.fillStyle = '#38bdf8';
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - 12 * Math.cos(ang - 0.45), y2 - 12 * Math.sin(ang - 0.45));
+    ctx.lineTo(x2 - 12 * Math.cos(ang + 0.45), y2 - 12 * Math.sin(ang + 0.45));
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawInfoPanel(ctx, step, tStep) {
+    const px = 20, py = 330, pw = 500, ph = 138;
+    drawRoundedRect(ctx, px, py, pw, ph, 12);
+    ctx.fillStyle = '#111c33';
+    ctx.fill();
+    ctx.strokeStyle = '#334155';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    const heading = (txt, color) => {
+      ctx.fillStyle = color || '#facc15';
+      ctx.font = '700 13px "Fredoka", sans-serif';
+      ctx.fillText(txt, px + 14, py + 18);
+    };
+    const para = (lines, startY, color) => {
+      ctx.fillStyle = color || '#e2e8f0';
+      ctx.font = '600 12.5px "Nunito", sans-serif';
+      let yy = startY;
+      lines.forEach(ln => {
+        wrapLines(ctx, ln, pw - 28).forEach(w => { ctx.fillText(w, px + 14, yy); yy += 18; });
+      });
+    };
+
+    if (step.panel === 'init') {
+      heading('📋 Cara membaca kartu');
+      para([
+        'Baris = tugas, kolom = VM. Angka 1 berarti tugas itu dikerjakan VM tersebut (tiap baris tepat satu angka 1).',
+        'Makespan = waktu VM paling lama selesai = nilai fitness partikel. Makin kecil makin baik.'
+      ], py + 42);
+    } else if (step.panel === 'pull') {
+      heading('⚡ Rumus gerak partikel (PSO)');
+      ctx.fillStyle = '#7dd3fc';
+      ctx.font = '700 13px "Nunito", sans-serif';
+      ctx.fillText('v ← w·v + c1·r1·(pBest − x) + c2·r2·(gBest − x)', px + 14, py + 46);
+      para([
+        'Kecepatan v menentukan peluang tiap bit dibalik lewat fungsi transfer (lihat Mini-Lab PSO di bawah). Hasilnya: sebagian bit berubah, jadwal berubah.'
+      ], py + 70);
+    } else if (step.panel === 'converge') {
+      heading('⚠️ Konvergensi dini', '#fca5a5');
+      ctx.fillStyle = '#fecaca';
+      ctx.font = '700 13px "Nunito", sans-serif';
+      ctx.fillText('pBest − x = 0 dan gBest − x = 0  →  v ≈ 0, bit tak berubah', px + 14, py + 46);
+      para([
+        'Ketiga jadwal identik, jadi tak ada lagi tarikan yang menggerakkan partikel. PSO tidak bisa keluar sendiri dari jadwal 13.0s ini.'
+      ], py + 70);
+    } else if (step.panel === 'whatif') {
+      heading('🔎 Uji coba tiap komponen: pindah → makespan baru');
+      const base = psoMakespan(PSO_EO_BASE);
+      const results = psoTasks.map((tk, i) => {
+        const s = PSO_EO_BASE.slice();
+        s[i] = PSO_EO_TRIAL_VM[i];
+        return psoMakespan(s);
+      });
+      const minRes = Math.min(...results);
+      results.forEach((ms, i) => {
+        const rowY = py + 38 + i * 15;
+        const reveal = Math.max(0, Math.min(1, (tStep - 0.15 - i * 0.28) / 0.45));
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '700 11px "Fredoka", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(`${psoTasks[i].id} → VM-${PSO_EO_TRIAL_VM[i] + 1}`, px + 14, rowY);
+        const barX = px + 92, barMax = 190;
+        const wBar = (ms / 20) * barMax * reveal;
+        const isBest = ms === minRes && i === results.indexOf(minRes);
+        drawRoundedRect(ctx, barX, rowY - 5, Math.max(2, wBar), 10, 4);
+        ctx.fillStyle = ms < base ? '#22c55e' : (ms === base ? '#64748b' : '#ef4444');
+        ctx.fill();
+        if (isBest && reveal >= 1) {
+          ctx.strokeStyle = '#facc15';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+        if (reveal > 0.6) {
+          const diff = ms - base;
+          ctx.fillStyle = isBest && reveal >= 1 ? '#facc15' : '#e2e8f0';
+          ctx.font = '700 11px "Fredoka", sans-serif';
+          ctx.fillText(`${ms.toFixed(1)}s (${diff > 0 ? '+' : ''}${diff.toFixed(1)})${isBest && reveal >= 1 ? '  ★ terburuk' : ''}`, barX + barMax + 8, rowY);
+        }
+      });
+      // garis acuan makespan awal
+      const refX = px + 92 + (base / 20) * 190;
+      ctx.save();
+      ctx.strokeStyle = '#f8fafc';
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.moveTo(refX, py + 30);
+      ctx.lineTo(refX, py + 124);
+      ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = '700 10px "Fredoka", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('awal 13.0s', refX, py + 130);
+      ctx.textAlign = 'left';
+    } else if (step.panel === 'accept') {
+      heading('✅ Aturan terima');
+      const landed = tStep >= PSO_LAND_T;
+      ctx.fillStyle = landed ? '#86efac' : '#e2e8f0';
+      ctx.font = '700 14px "Nunito", sans-serif';
+      ctx.fillText(`Makespan baru 11.0s  <  makespan lama 13.0s  ${landed ? '→ DITERIMA ✓' : '…'}`, px + 14, py + 46);
+      para([
+        'Jika hasil mutasi tidak lebih baik, jadwal dibiarkan seperti semula. Dengan begitu EO tidak pernah memperburuk jadwal.'
+      ], py + 72);
+    } else if (step.panel === 'resume') {
+      heading('🔁 Siklus berlanjut');
+      para([
+        'P1 dan P2 ditarik ke gBest baru (11.0s). Setiap INV iterasi, EO menyela lagi. Setelah iterasi maksimum: keluarkan gBest sebagai jadwal akhir.'
+      ], py + 42);
+      ctx.fillStyle = '#86efac';
+      ctx.font = '700 14px "Fredoka", sans-serif';
+      ctx.fillText('Output: gBest = 11.0 s', px + 14, py + 112);
+    }
+  }
+
   function renderPsoCanvas(ctx, W, H, ts) {
     const t = ts * 0.001;
+    const VW = 960, VH = 540;
     const step = psoSteps[psoStepIdx];
-    drawStageBackground(ctx, W, H, `SIMULASI HYBRID PSO-EO — Langkah ${psoStepIdx + 1}/${psoSteps.length}`);
+    const tStep = Math.max(0, (ts - psoStepStart) / 1000);
 
-    const vmCentersX = [W * 0.24, W * 0.50, W * 0.76];
-    const baseY = H - 132;
-    const vmWidth = Math.min(165, W * 0.2);
+    ctx.save();
+    ctx.scale(W / VW, H / VH);
+    drawStageBackground(ctx, VW, VH, `SIMULASI HYBRID PSO-EO — Langkah ${psoStepIdx + 1}/${psoSteps.length}`);
 
-    drawVMServersAndStacks(ctx, {
-      vmCentersX,
-      baseY,
-      vmWidth,
-      stacks: step.stacks,
-      speeds: psoSpeeds,
-      pxPerSec: 14,
-      deltaText: step.delta,
-      highlightTask: step.tractorBeam ? 'T6' : (step.eoPeck === 'done' ? 'T1' : null),
-      timeSec: t
-    });
+    // jadwal yang sedang tampil untuk tiap partikel (dan gBest)
+    const landed = step.eoTo && tStep >= PSO_LAND_T;
+    const schedOf = (p) => (landed && p === step.gIdx) ? step.eoTo : step.particles[p];
+    const gNow = (step.gAfter !== undefined && tStep >= step.gSwitchT) ? step.gAfter : step.gIdx;
 
-    const gBestX = vmCentersX[0] + Math.sin(t * 1.5) * 18;
-    const gBestY = 105 + Math.cos(t * 2) * 8;
+    // --- kawanan (kiri) ---
+    const cardCX = [105, 270, 435];
+    const cardTop = 138;
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '700 12px "Fredoka", sans-serif';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('KAWANAN: 1 burung = 1 jadwal (Matriks Biner)', 24, 68);
 
-    const bird2X = (step.tractorBeam ? gBestX - 75 : vmCentersX[1]) + Math.cos(t * 1.8) * 14;
-    const bird2Y = 128 + Math.sin(t * 2.2) * 10;
+    const prevSched = (p) => psoFinalSched(psoPrevIdx, p);
+    const birdCols = ['#f59e0b', '#38bdf8', '#34d399'];
+    for (let p = 0; p < 3; p++) {
+      const cur = schedOf(p);
+      const flashAges = [];
+      for (let i = 0; i < 6; i++) {
+        let age = -1;
+        if (psoPrevIdx !== psoShownIdx && step.particles[p][i] !== prevSched(p)[i]) age = tStep;
+        if (landed && p === step.gIdx && step.eoTo[i] !== step.eoFrom[i]) age = tStep - PSO_LAND_T;
+        flashAges.push(age);
+      }
+      drawParticleCard(ctx, cardCX[p], cardTop, cur, flashAges, `P${p + 1}`, p === gNow, t);
+    }
 
-    const bird3X = (step.tractorBeam ? gBestX + 80 : vmCentersX[2]) + Math.sin(t * 1.6) * 16;
-    const bird3Y = 124 + Math.cos(t * 2.4) * 10;
-
-    if (step.tractorBeam) {
+    // burung di atas kartu
+    const inEO = step.inspector === 'scan' || step.inspector === 'carry' || step.inspector === 'arrive';
+    for (let p = 0; p < 3; p++) {
+      if (inEO && p === step.gIdx && step.inspector !== 'arrive') continue;
+      const bx = cardCX[p] + Math.sin(t * 1.7 + p) * 10;
+      const by = 118 + Math.cos(t * 2.1 + p * 1.3) * 5;
       ctx.save();
-      ctx.strokeStyle = '#38bdf8';
-      ctx.lineWidth = 4;
-      ctx.setLineDash([8, 6]);
-      ctx.lineDashOffset = -t * 45;
-      ctx.beginPath();
-      ctx.moveTo(gBestX, gBestY + 14);
-      ctx.lineTo(vmCentersX[0], baseY - 145);
-      ctx.stroke();
+      if (inEO) ctx.globalAlpha = 0.4;
+      drawBirdCharacter(ctx, bx, by, birdCols[p], p === gNow ? `P${p + 1} ★ gBest` : `P${p + 1}`, t + p * 0.7, false);
       ctx.restore();
     }
 
-    drawBirdCharacter(ctx, gBestX, gBestY, '#f59e0b', 'Pemimpin gBest', t, false);
-    drawBirdCharacter(ctx, bird2X, bird2Y, '#38bdf8', 'Partikel 2', t + 0.7, false);
-    drawBirdCharacter(ctx, bird3X, bird3Y, '#34d399', 'Partikel 3', t + 1.4, false);
-
-    if (step.eoPeck === 'swoop') {
-      const ix = vmCentersX[0] + 45 + Math.sin(t * 3) * 12;
-      const iy = 185 + Math.cos(t * 3) * 10;
-      drawBirdCharacter(ctx, ix, iy, '#ef4444', 'Inspektur EO', t, true);
-    } else if (step.eoPeck === 'carry') {
-      const progress = 0.5 + Math.sin(t * 2.2) * 0.35;
-      const ix = vmCentersX[0] + (vmCentersX[2] - vmCentersX[0]) * progress;
-      const iy = 215 - Math.sin(progress * Math.PI) * 85;
-      drawBirdCharacter(ctx, ix, iy, '#ef4444', 'Inspektur EO', t, true);
-
-      drawRoundedRect(ctx, ix - 42, iy + 20, 84, 28, 7);
-      ctx.fillStyle = TASK_COLORS.T1;
-      ctx.fill();
-      ctx.strokeStyle = '#facc15';
-      ctx.lineWidth = 2.5;
-      ctx.stroke();
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '700 12.5px "Fredoka", sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('T1 (4u) ➔ VM-3', ix, iy + 34);
-    } else if (step.eoPeck === 'done') {
-      drawBirdCharacter(ctx, vmCentersX[2], 175 + Math.sin(t * 2.5) * 6, '#ef4444', 'Inspektur EO', t, true);
+    if (step.panel === 'pull') {
+      // tarikan menuju gBest lama (P1) selama partikel bergerak
+      const by = (p) => 118 + Math.cos(t * 2.1 + p * 1.3) * 5;
+      if (tStep < step.gSwitchT) {
+        drawPullArrow(ctx, cardCX[1] - 24, by(1) + 4, cardCX[0] + 22, by(0) + 4, t);
+        drawPullArrow(ctx, cardCX[2] - 24, by(2) + 22, cardCX[0] + 26, by(0) + 22, t);
+      }
     }
 
-    drawLiveNarratorBanner(ctx, W, H, step.narrator);
+    // --- panel penjelasan (kiri-bawah) ---
+    drawInfoPanel(ctx, step, tStep);
+
+    // --- jadwal gBest sebagai tumpukan VM (kanan) ---
+    const vmCentersX = [598, 740, 882];
+    const baseY = 408;
+    const vmWidth = 124;
+    const gSched = (step.eoTo && !landed) ? step.eoFrom : schedOf(gNow);
+    let gStacks = psoStacksOf(gSched);
+    let hidden = null;
+    let flight = null;
+    if (step.inspector === 'carry') {
+      if (tStep >= 0.8 && tStep < PSO_LAND_T) { hidden = 'T1'; flight = (tStep - 0.8) / (PSO_LAND_T - 0.8); }
+    }
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '700 12px "Fredoka", sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText(`JADWAL gBest (P${gNow + 1}) — tampilan tumpukan VM`, 546, 68);
+
+    const showDelta = step.delta && (step.gAfter === undefined ? (step.eoTo ? tStep >= PSO_LAND_T : true) : tStep >= step.gSwitchT) ? step.delta : null;
+    drawVMServersAndStacks(ctx, {
+      vmCentersX, baseY, vmWidth,
+      stacks: gStacks,
+      speeds: psoSpeeds,
+      pxPerSec: 12.5,
+      deltaText: showDelta,
+      highlightTask: step.highlight || null,
+      hiddenTask: hidden,
+      timeSec: t
+    });
+
+    // --- Inspektur EO ---
+    const gCx = cardCX[step.gIdx];
+    if (step.inspector === 'arrive' || step.inspector === 'scan') {
+      let ix = gCx + Math.sin(t * 2.4) * 12;
+      let iy = 116 + Math.cos(t * 3) * 5;
+      if (step.inspector === 'arrive') {
+        const k = Math.min(1, tStep / 1.2);
+        iy = -10 + (116 + 10) * (1 - Math.pow(1 - k, 3));
+      }
+      drawBirdCharacter(ctx, ix, iy, '#ef4444', 'Inspektur EO', t, true);
+    } else if (step.inspector === 'carry') {
+      const taskX = (j) => vmCentersX[j];
+      const topY = 190;
+      let ix, iy;
+      if (tStep < 0.8) {
+        const k = tStep / 0.8;
+        const e = 1 - Math.pow(1 - k, 3);
+        ix = gCx + (taskX(0) - gCx) * e;
+        iy = 116 + (topY - 116) * e;
+      } else if (tStep < PSO_LAND_T) {
+        const k = flight;
+        ix = taskX(0) + (taskX(2) - taskX(0)) * k;
+        iy = topY - Math.sin(k * Math.PI) * 55;
+        const bx = ix, by = iy + 24;
+        drawRoundedRect(ctx, bx - 44, by - 4, 88, 28, 7);
+        ctx.fillStyle = TASK_COLORS.T1;
+        ctx.fill();
+        ctx.strokeStyle = '#facc15';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '700 12px "Fredoka", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('T1 ➔ VM-3', bx, by + 10);
+      } else {
+        ix = taskX(2);
+        iy = topY + Math.sin(t * 2.5) * 5;
+      }
+      drawBirdCharacter(ctx, ix, iy, '#ef4444', 'Inspektur EO', t, true);
+    }
+
+    drawWrappedBanner(ctx, VW, VH, step.narrator);
+    ctx.restore();
   }
 
   document.getElementById('pso-prev').addEventListener('click', () => {
@@ -1156,7 +1464,7 @@
       psoAutoTimer = setInterval(() => {
         psoStepIdx = (psoStepIdx + 1) % psoSteps.length;
         updatePsoUI();
-      }, 2800);
+      }, 4800);
     }
   });
   updatePsoUI();
@@ -1746,13 +2054,13 @@
   }
 
   function syncTheaterNarrator() {
-    if (activeTheaterSim === 'pso') {
+    if (theaterMode === 'pso') {
       theaterNarrator.textContent = psoSteps[psoStepIdx].narrator;
-    } else if (activeTheaterSim === 'gasa') {
+    } else if (theaterMode === 'gasa') {
       theaterNarrator.textContent = gasaStepIdx === 2
         ? saOpDetails[currentSaOp].narrator
         : gasaSteps[gasaStepIdx].narrator;
-    } else if (activeTheaterSim === 'arena') {
+    } else if (theaterMode === 'arena') {
       theaterNarrator.textContent = arenaSteps[arenaStepIdx].narrator;
     }
   }
@@ -1785,9 +2093,19 @@
     else if (theaterMode === 'arena') { arenaStepIdx = 0; updateArenaUI(); }
   });
 
+  const theaterAutoBtn = document.getElementById('theater-auto');
+  if (theaterAutoBtn) {
+    theaterAutoBtn.addEventListener('click', () => {
+      const mainBtn = document.getElementById(`${theaterMode}-auto`);
+      if (mainBtn) mainBtn.click();
+    });
+  }
+
   function renderTheaterLoop(ts) {
     if (theaterOpen) {
       const mode = theaterMode;
+      const mainAuto = document.getElementById(`${mode}-auto`);
+      if (mainAuto && theaterAutoBtn) theaterAutoBtn.textContent = mainAuto.textContent;
       const W = theaterCanvas.width;
       const H = theaterCanvas.height;
       if (mode === 'pso') {

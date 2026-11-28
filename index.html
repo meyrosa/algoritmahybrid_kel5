@@ -9,6 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,500;0,700;0,800;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="bab1.css">
+<link rel="stylesheet" href="bab2.css">
 </head>
 <body>
 
@@ -532,20 +533,55 @@
         </div>
 
         <div class="chapter-content-tray" id="tray-2">
-          <!-- Card 2.1: Analogy & Journal Cycle -->
+
+          <!-- Card 2.1: Kenapa digabung -->
           <article class="game-card">
             <div class="card-header-row">
-              <span class="card-step-badge">Alur Jurnal 2.1</span>
-              <h3 class="card-title">Siklus Kerja Asli Hybrid PSO-EO (Cheikh &amp; Walker, 2022)</h3>
+              <span class="card-step-badge">Konsep 2.1</span>
+              <h3 class="card-title">Dua Pemain, Satu Tim: Kenapa PSO Digabung dengan EO?</h3>
             </div>
             <p class="card-body-text">
-              Dalam literatur penjadwalan tugas cloud oleh <strong>Cheikh &amp; Walker (2022)</strong> serta fondasi <strong>Chen et al. (2010)</strong>, setiap kandidat jadwal tidak direpresentasikan sebagai daftar angka biasa, melainkan sebuah
+              Keduanya punya kelebihan dan kekurangan yang saling menutupi. Chen et al. (2010) menggabungkan keduanya supaya kawanan tidak berhenti terlalu cepat di solusi yang sekadar lumayan (<button type="button" class="glossary-term" data-term="optima">local optimum ℹ️</button>).
+            </p>
+            <div class="workflow-grid">
+              <div class="workflow-step-card">
+                <div class="wf-num">🐦</div>
+                <div class="wf-title">PSO: Pencari Cepat</div>
+                <div class="wf-desc">
+                  Kawanan saling belajar lewat <code>pBest</code> dan <code>gBest</code>, jadi cepat menemukan area yang bagus. <strong>Kelemahan:</strong> kawanan mudah berkumpul terlalu cepat dan terjebak di lembah yang kurang dalam.
+                </div>
+              </div>
+              <div class="workflow-step-card">
+                <div class="wf-num">🔨</div>
+                <div class="wf-title">EO: Pemeriksa Bagian Terlemah</div>
+                <div class="wf-desc">
+                  Alih-alih memperbaiki bagian yang sudah bagus, EO justru mengubah <strong>komponen terburuk</strong> dari sebuah solusi. Kuat untuk perbaikan lokal dan membuat solusi keluar dari kebuntuan.
+                </div>
+              </div>
+              <div class="workflow-step-card">
+                <div class="wf-num">🤝</div>
+                <div class="wf-title">PSO-EO: Kerja Sama</div>
+                <div class="wf-desc">
+                  PSO menjelajah dengan cepat. Tiap <code>INV</code> iterasi, EO turun mengguncang jadwal tiap partikel. Perubahan hanya dipakai kalau hasilnya lebih baik.
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2.2: Analogy & Journal Cycle -->
+          <article class="game-card">
+            <div class="card-header-row">
+              <span class="card-step-badge">Alur Jurnal 2.2</span>
+              <h3 class="card-title">Siklus Kerja Hybrid PSO-EO (Cheikh &amp; Walker, 2022)</h3>
+            </div>
+            <p class="card-body-text">
+              Dalam penjadwalan tugas cloud oleh <strong>Cheikh &amp; Walker (2022)</strong> dengan fondasi <strong>Chen et al. (2010)</strong>, satu kandidat jadwal (satu partikel) direpresentasikan sebagai
               <button type="button" class="glossary-term" data-term="binarymatrix">Matriks Biner (Task × VM) ℹ️</button>
-              berukuran <strong>N × M</strong>, di mana nilai <strong>1</strong> menandakan tugas <em>i</em> ditugaskan ke VM <em>j</em>, dan setiap baris tepat memiliki satu angka 1.
+              berukuran <strong>N × M</strong>. Angka <strong>1</strong> menandakan tugas <em>i</em> dikerjakan VM <em>j</em>, dan setiap baris tepat memiliki satu angka 1.
             </p>
             <div class="analogy-box">
               <div class="analogy-box-title">🐦 Analogi Kawanan Burung &amp; Inspektur Pelatuk</div>
-              Bayangkan sekawanan burung mencari lembah paling dalam <strong></strong>(makespan terkecil)</strong>. Setiap burung membawa satu rencana jadwal lengkap, dan arah terbangnya dipengaruhi pengalaman terbaiknya sendiri <code>(pBest)</code> serta burung terbaik kawanan <code>(gBest)</code>. PSO cepat menemukan area yang bagus, tetapi kawanan mudah berkumpul di lembah yang kurang dalam. Karena itu, setiap beberapa putaran (INV), <strong>Pelatuk EO</strong> turun memeriksa tiap burung: ia mencari bagian jadwal yang paling lemah (di simulasi: VM yang paling penuh), mencoba memindahkan satu tugasnya, dan hanya menyimpan perubahan itu kalau makespan membaik.
+              Bayangkan sekawanan burung mencari lembah paling dalam (makespan terkecil). Setiap burung membawa <strong>satu rencana jadwal lengkap</strong>, dan arah terbangnya dipengaruhi pengalaman terbaiknya sendiri (<code>pBest</code>) serta burung terbaik kawanan (<code>gBest</code>). <strong>PSO</strong> cepat menemukan area yang bagus, tetapi kawanan mudah berkumpul di lembah yang kurang dalam. Karena itu, setiap beberapa putaran (<code>INV</code>), <strong>Inspektur Pelatuk EO</strong> turun memeriksa tiap burung: ia mencari <strong>bagian jadwal yang paling lemah</strong> (di simulasi: VM yang paling penuh), mencoba memindahkan satu tugasnya, dan hanya menyimpan perubahan itu kalau makespan membaik.
             </div>
 
             <div class="workflow-grid">
@@ -567,20 +603,29 @@
                 <div class="wf-num">3</div>
                 <div class="wf-title">Fase PSO (Kecepatan &amp; Transfer Biner)</div>
                 <div class="wf-desc">
-                  Perbarui vektor kecepatan dari kecepatan sebelumnya (inertia), pBest, dan gBest, lalu petakan kembali ke posisi biner (0/1) melalui fungsi transfer probabilistik. Langkah 2-3 diulang setiap iterasi.
+                  Perbarui kecepatan dari kecepatan sebelumnya (<em>inertia</em>), <code>pBest</code>, dan <code>gBest</code>, lalu ubah menjadi bit 0/1 baru lewat
+                  <button type="button" class="glossary-term" data-term="transfer">fungsi transfer ℹ️</button>. Langkah 2-3 diulang setiap iterasi.
                 </div>
               </div>
               <div class="workflow-step-card">
                 <div class="wf-num">4</div>
-                <div class="wf-title">Fase EO (Fitness Lokal &amp; Power-Law)</div>
+                <div class="wf-title">Fase EO (Setiap INV Iterasi)</div>
                 <div class="wf-desc">
-                  Hitung fitness lokal tiap VM dan urutkan dari yang terburuk. Pilih satu VM lewat distribusi power-law (VM paling overload paling berpeluang terpilih), lalu pindahkan satu tugasnya ke VM lain, dalam simulasi ini ke VM yang lebih longgar.
+                  Setiap <button type="button" class="glossary-term" data-term="inv">INV ℹ️</button> iterasi, EO dijalankan pada tiap partikel: nilai
+                  <button type="button" class="glossary-term" data-term="eokomponen">fitness tiap komponen ℹ️</button> jadwal, pilih yang <strong>paling lemah</strong> (di simulasi: VM paling overload), coba pindahkan satu tugasnya ke VM yang lebih longgar, dan simpan jika makespan membaik.
+                </div>
+              </div>
+              <div class="workflow-step-card">
+                <div class="wf-num">5</div>
+                <div class="wf-title">Ulangi &amp; Keluarkan gBest</div>
+                <div class="wf-desc">
+                  Kembali ke fase PSO sampai iterasi maksimum tercapai, lalu keluarkan <code>gBest</code> sebagai jadwal akhir.
                 </div>
               </div>
             </div>
           </article>
 
-          <!-- Card 2.2: Interactive 2D Game Simulation PSO-EO -->
+          <!-- Card 2.3: Interactive 2D Game Simulation PSO-EO -->
           <article class="sim-stage-card">
             <div class="sim-top-toolbar">
               <div class="sim-stage-title">🎮 Panggung Simulasi 2D: Kawanan PSO &amp; Inspektur EO</div>
@@ -601,16 +646,16 @@
                 <button type="button" class="sim-btn" id="pso-auto">▶️ Auto Play</button>
                 <button type="button" class="sim-btn" id="pso-reset">🔄 Reset</button>
               </div>
-              <div id="pso-step-badge" class="card-step-badge">Langkah 1 / 5</div>
+              <div id="pso-step-badge" class="card-step-badge">Langkah 1 / 6</div>
             </div>
 
             <div class="sim-detail-panel">
-              <div class="sim-step-indicator" id="pso-detail-title">Langkah 1: Inisialisasi Populasi &amp; Matriks Biner Awal</div>
+              <div class="sim-step-indicator" id="pso-detail-title">Langkah 1: Inisialisasi — 3 Partikel, 3 Jadwal Acak</div>
               <p class="sim-explanation-text" id="pso-detail-desc">
-                Enam paket tugas (T1 sampai T6) didistribusikan awal ke tiga server virtual (VM-1, VM-2, VM-3). Terlihat VM-1 menanggung tumpukan sangat tinggi sehingga garis laser TARGET MAKESPAN berada di puncak 18 detik.
+                Setiap burung (partikel) membawa satu jadwal lengkap berbentuk Matriks Biner 6 tugas × 3 VM. Makespan tiap jadwal adalah nilai fitness-nya: P1 = 16.0s, P2 = 22.0s, P3 = 18.0s. Yang terkecil (P1) menjadi gBest dan ditampilkan sebagai tumpukan VM di sisi kanan.
               </p>
 
-              <!-- Live Binary Matrix Table -->
+              <div class="sim-matrix-caption">🔢 Matriks Biner gBest (jadwal terbaik saat ini)</div>
               <div class="data-table-wrap">
                 <table class="clean-table hover-matrix-table" id="pso-matrix-table">
                   <thead>
@@ -626,6 +671,123 @@
                   <tbody id="pso-matrix-body"></tbody>
                 </table>
               </div>
+            </div>
+          </article>
+
+          <!-- Card 2.4: Mini-Lab PSO -->
+          <article class="game-card lab-card" id="card-lab-pso">
+            <div class="card-header-row">
+              <span class="card-step-badge">Mini-Lab 2.4</span>
+              <h3 class="card-title">🔬 Zoom Fase PSO: Dari Tarikan ke Bit 0/1</h3>
+            </div>
+            <p class="card-body-text">
+              Ambil <strong>satu sel</strong> matriks saja, misalnya "apakah T6 dikerjakan VM-1?". Sel itu punya posisi <code>x</code> (0/1) dan kecepatan <code>v</code>. <code>pBest</code> dan <code>gBest</code> masing-masing "memberi suara" 0 atau 1. Atur di bawah, lalu lihat peluang bitnya berubah.
+            </p>
+            <div class="lab-formula">v<sub>baru</sub> = w·v<sub>lama</sub> + c1·r1·(pBest − x) + c2·r2·(gBest − x) &nbsp;&nbsp; (c1 = c2 = 2)</div>
+
+            <div class="lab-grid">
+              <div class="lab-controls">
+                <div class="lab-row"><span>Posisi sekarang (x)</span>
+                  <div class="lab-seg" data-seg="x"><button type="button" data-v="0" class="on">0</button><button type="button" data-v="1">1</button></div></div>
+                <div class="lab-row"><span>Suara pBest</span>
+                  <div class="lab-seg" data-seg="p"><button type="button" data-v="0">0</button><button type="button" data-v="1" class="on">1</button></div></div>
+                <div class="lab-row"><span>Suara gBest</span>
+                  <div class="lab-seg" data-seg="g"><button type="button" data-v="0">0</button><button type="button" data-v="1" class="on">1</button></div></div>
+                <div class="lab-row"><span>Inertia (w): <b id="lab-pso-w-val">0.50</b></span>
+                  <input type="range" id="lab-pso-w" min="0" max="1" step="0.05" value="0.5"></div>
+                <div class="lab-row"><span>Kecepatan lama: <b id="lab-pso-v-val">0.0</b></span>
+                  <input type="range" id="lab-pso-v" min="-3" max="3" step="0.1" value="0"></div>
+                <div class="lab-btns">
+                  <button type="button" class="sim-btn" id="lab-pso-rand">🎲 Kocok r1 &amp; r2</button>
+                  <button type="button" class="sim-btn" id="lab-pso-conv">⚠️ Contoh: kawanan konvergen</button>
+                </div>
+              </div>
+              <div class="lab-output">
+                <svg id="lab-pso-svg" viewBox="0 0 320 170" role="img" aria-label="Kurva peluang membalik bit terhadap kecepatan"></svg>
+                <div class="lab-calc" id="lab-pso-calc"></div>
+                <div class="lab-btns">
+                  <button type="button" class="sim-btn primary" id="lab-pso-roll">🎲 Lempar dadu</button>
+                  <button type="button" class="sim-btn" id="lab-pso-roll100">🎲 × 100</button>
+                </div>
+                <div class="lab-result" id="lab-pso-result" aria-live="polite">Tekan "Lempar dadu" untuk melihat bit barunya.</div>
+              </div>
+            </div>
+            <p class="lab-note">
+              📝 Fungsi transfer yang dipakai di sini bertipe V-shaped, yaitu peluang membalik bit = |tanh(v)| (Mirjalili &amp; Lewis, 2013). Ada juga versi sigmoid. Karena tiap baris matriks harus tepat punya satu angka 1, hasil bit biasanya diperbaiki dulu (misalnya diambil VM dengan peluang terbesar); detailnya bisa berbeda antar implementasi.
+            </p>
+          </article>
+
+          <!-- Card 2.5: Mini-Lab EO -->
+          <article class="game-card lab-card" id="card-lab-eo">
+            <div class="card-header-row">
+              <span class="card-step-badge">Mini-Lab 2.5</span>
+              <h3 class="card-title">🔬 Zoom Fase EO: Cari Komponen yang Paling "Salah Tempat"</h3>
+            </div>
+            <p class="card-body-text">
+              Di EO, tiap <strong>tugas</strong> adalah satu komponen jadwal. Tiap komponen dicoba dipindah sendirian ke VM lain (uji coba), lalu makespan barunya dihitung. Komponen yang jika dipindah paling menurunkan makespan adalah yang <strong>terburuk</strong>. Ia dimutasi, dan hasilnya hanya diterima jika lebih baik.
+            </p>
+            <div class="lab-vmbars" id="lab-eo-vms"></div>
+            <div class="data-table-wrap">
+              <table class="clean-table lab-eo-table">
+                <thead>
+                  <tr><th>Tugas</th><th>Bobot</th><th>Di VM</th><th>Coba pindah ke</th><th>Makespan baru</th><th>Selisih</th></tr>
+                </thead>
+                <tbody id="lab-eo-body"></tbody>
+              </table>
+            </div>
+            <div class="lab-btns">
+              <button type="button" class="sim-btn" id="lab-eo-shuffle">🎲 Acak uji coba</button>
+              <button type="button" class="sim-btn primary" id="lab-eo-pick">🔎 Tandai komponen terburuk</button>
+              <button type="button" class="sim-btn" id="lab-eo-apply">✅ Terapkan mutasi</button>
+              <button type="button" class="sim-btn" id="lab-eo-reset">🔄 Mulai lagi</button>
+            </div>
+            <div class="lab-result" id="lab-eo-msg" aria-live="polite">Jadwal awal sedang macet di 13.0s. Tekan "Tandai komponen terburuk".</div>
+            <p class="lab-note">
+              📝 Pada Chen et al. (2010), fitness komponen dihitung dari seberapa besar nilai objektif berubah jika komponen itu dimutasi, dan mutasi diterima hanya jika menghasilkan solusi lebih baik. VM tujuan uji coba di sini diacak sebagai contoh.
+            </p>
+          </article>
+
+          <!-- Card 2.6: Mini-Lab INV -->
+          <article class="game-card lab-card" id="card-lab-inv">
+            <div class="card-header-row">
+              <span class="card-step-badge">Mini-Lab 2.6</span>
+              <h3 class="card-title">🔬 Kapan EO Muncul? Parameter INV</h3>
+            </div>
+            <p class="card-body-text">
+              EO tidak dipanggil di setiap iterasi. Ia disisipkan <strong>setiap INV iterasi</strong> supaya PSO tetap cepat. Geser nilai INV dan lihat kapan Inspektur Pelatuk turun.
+            </p>
+            <div class="lab-row lab-row-wide"><span>INV = <b id="lab-inv-val">5</b></span>
+              <input type="range" id="lab-inv-range" min="1" max="10" step="1" value="5"></div>
+            <div class="lab-inv-track" id="lab-inv-track" aria-label="Garis waktu iterasi"></div>
+            <div class="lab-btns">
+              <button type="button" class="sim-btn primary" id="lab-inv-play">▶️ Putar</button>
+              <span class="lab-inv-count" id="lab-inv-count"></span>
+            </div>
+            <p class="lab-note">
+              💡 INV kecil: EO sering mengguncang jadwal, tetapi tiap iterasi lebih mahal. INV besar: PSO lebih cepat, tetapi kawanan bisa macet lebih lama sebelum EO datang.
+            </p>
+          </article>
+
+          <!-- Card 2.7: Ringkasan & tanya jawab -->
+          <article class="game-card">
+            <div class="card-header-row">
+              <span class="card-step-badge">Rangkuman 2.7</span>
+              <h3 class="card-title">Rangkuman &amp; Pertanyaan yang Mungkin Muncul</h3>
+            </div>
+            <p class="card-body-text">
+              <strong>Satu kalimat:</strong> PSO cepat menemukan area bagus, EO secara berkala memindahkan bagian jadwal yang paling lemah (dan hanya menyimpannya jika membaik) supaya kawanan tidak terjebak.
+            </p>
+            <div class="lab-faq">
+              <details><summary>Kenapa tidak pakai PSO saja?</summary>
+                <p>Karena semua partikel saling menarik ke gBest, kawanan bisa berkumpul terlalu cepat di satu jadwal (konvergensi dini). Kalau gBest-nya hanya lumayan, PSO sulit keluar sendiri. EO memberi jalan keluar.</p></details>
+              <details><summary>Kenapa tidak pakai EO saja?</summary>
+                <p>EO bekerja dengan perubahan kecil pada solusi yang sudah ada, kuat untuk menyempurnakan secara lokal. Tanpa kawanan yang menjelajah, area pencariannya jadi terbatas. Karena itu keduanya dipasangkan.</p></details>
+              <details><summary>Apakah EO jalan di setiap iterasi?</summary>
+                <p>Tidak. EO disisipkan setiap INV iterasi, dan dijalankan pada tiap partikel (Chen et al., 2010).</p></details>
+              <details><summary>Apakah hasilnya pasti optimum?</summary>
+                <p>Tidak ada jaminan, karena ini metaheuristik. Pada contoh 6 tugas × 3 VM, 11.0s kebetulan memang yang terkecil dari seluruh 729 kemungkinan jadwal. Pada masalah besar, tujuannya solusi yang sangat baik dalam waktu wajar.</p></details>
+              <details><summary>Apa yang disederhanakan di simulasi?</summary>
+                <p>EO hanya ditampilkan pada satu partikel, VM tujuan uji coba dipilih agar mudah dilihat (aslinya acak), dan jumlah partikel hanya 3 supaya terbaca.</p></details>
             </div>
           </article>
         </div>
@@ -972,5 +1134,6 @@
 
 <script src="script.js"></script>
 <script src="bab1.js"></script>
+<script src="bab2.js"></script>
 </body>
 </html>

@@ -1,0 +1,91 @@
+/* =========================================================================
+   BAB 2 — gaya Mini-Lab (PSO, EO, INV) & rangkuman
+   Hanya memakai variabel tema yang sudah ada, jadi ikut mode terang/gelap.
+   ========================================================================= */
+.sim-matrix-caption { font-weight: 800; margin: 14px 0 6px; color: var(--text-secondary); }
+
+.lab-formula {
+  margin: 12px 0 14px;
+  padding: 10px 14px;
+  border: 2px dashed var(--chip-border);
+  border-radius: 14px;
+  background: var(--table-stripe);
+  color: var(--text-primary);
+  font-weight: 800;
+  text-align: center;
+  overflow-x: auto;
+  line-height: 1.6;
+}
+.lab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 760px) { .lab-grid { grid-template-columns: 1fr; } }
+.lab-controls, .lab-output {
+  background: var(--card-solid);
+  border: 2px solid var(--table-border);
+  border-radius: 16px;
+  padding: 14px;
+  min-width: 0;
+}
+.lab-row {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; flex-wrap: wrap; margin: 9px 0;
+  font-weight: 700; color: var(--text-secondary);
+}
+.lab-row-wide { max-width: 520px; }
+.lab-row input[type="range"] { flex: 1 1 140px; accent-color: var(--accent-primary); }
+.lab-seg { display: inline-flex; gap: 6px; }
+.lab-seg button {
+  min-width: 46px; padding: 6px 12px; border-radius: 10px;
+  border: 2px solid var(--chip-border); background: var(--chip-bg); color: var(--chip-text);
+  font-weight: 800; font-family: inherit; cursor: pointer;
+}
+.lab-seg button.on { background: var(--accent-primary); color: #fff; border-color: var(--accent-primary-dark); }
+.lab-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+.lab-output svg { width: 100%; height: auto; display: block; }
+.lab-calc { font-size: 0.92rem; line-height: 1.6; color: var(--text-primary); margin-top: 6px; }
+.lab-hint { margin-top: 4px; color: var(--text-muted); font-weight: 700; }
+.lab-result {
+  margin-top: 12px; padding: 10px 14px; border-radius: 12px;
+  background: rgba(250, 204, 21, 0.25); border: 2px solid #eab308;
+  color: var(--text-primary); font-weight: 800; line-height: 1.5;
+}
+.lab-note { font-size: 0.88rem; line-height: 1.6; color: var(--text-muted); margin-top: 14px; }
+
+/* EO lab */
+.lab-vmbars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0; }
+@media (max-width: 560px) { .lab-vmbars { grid-template-columns: 1fr; } }
+.lab-vm { background: var(--card-solid); border: 2px solid var(--table-border); border-radius: 14px; padding: 10px 12px; }
+.lab-vm-name { font-weight: 800; color: var(--text-secondary); font-size: 0.9rem; }
+.lab-vm-track { height: 12px; border-radius: 6px; background: rgba(100, 116, 139, 0.3); margin: 6px 0; overflow: hidden; }
+.lab-vm-fill { height: 100%; background: #22c55e; border-radius: 6px; transition: width 0.45s ease; }
+.lab-vm-fill.max { background: #ef4444; }
+.lab-vm-val { font-weight: 800; color: var(--text-primary); font-size: 0.9rem; }
+.lab-eo-table select {
+  padding: 4px 8px; border-radius: 8px; border: 2px solid var(--chip-border);
+  background: var(--chip-bg); color: var(--chip-text); font-weight: 800; font-family: inherit;
+}
+.lab-eo-table tr.lab-pick td { background: var(--table-row-hover) !important; }
+.lab-eo-table td.lab-good, .lab-good { color: #15803d !important; font-weight: 800; }
+.lab-eo-table td.lab-bad, .lab-bad { color: #b91c1c !important; font-weight: 800; }
+[data-theme="dark"] .lab-eo-table td.lab-good, [data-theme="dark"] .lab-good { color: #4ade80 !important; }
+[data-theme="dark"] .lab-eo-table td.lab-bad, [data-theme="dark"] .lab-bad { color: #f87171 !important; }
+
+/* INV lab */
+.lab-inv-track { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 4px; }
+.lab-it {
+  width: 40px; height: 52px; border-radius: 10px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: #bae6fd; border: 2px solid #38bdf8; color: #0c4a6e;
+  font-weight: 800; transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.lab-it small { font-size: 0.7rem; }
+.lab-it.eo { background: #fecaca; border-color: #ef4444; color: #7f1d1d; }
+.lab-it.now { transform: translateY(-5px); box-shadow: 0 0 0 3px #facc15; }
+.lab-inv-count { font-weight: 800; color: var(--text-secondary); }
+
+/* FAQ */
+.lab-faq details {
+  margin: 8px 0; padding: 10px 14px; border-radius: 12px;
+  background: var(--card-solid); border: 2px solid var(--table-border);
+}
+.lab-faq summary { cursor: pointer; font-weight: 800; color: var(--text-primary); }
+.lab-faq details p { margin: 8px 0 2px; line-height: 1.6; color: var(--text-secondary); }
