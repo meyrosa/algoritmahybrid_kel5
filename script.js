@@ -27,7 +27,6 @@
     applyTheme(currentTheme === 'light' ? 'dark' : 'light');
   });
 
-  // Dual-World Background Canvas Engine
   const bgCanvas = document.getElementById('bg-world-canvas');
   const bgCtx = bgCanvas.getContext('2d');
   let bgW = window.innerWidth;
@@ -40,7 +39,6 @@
   window.addEventListener('resize', resizeBgCanvas);
   resizeBgCanvas();
 
-  // Light Mode Entities: Clouds, Falling Petals, Flowers, Butterflies, Fairy Lights
   const clouds = Array.from({ length: 6 }, (_, i) => ({
     x: (i / 6) * bgW,
     y: 45 + (i % 3) * 58,
@@ -83,7 +81,6 @@
     speedY: 0.28 + Math.random() * 0.35
   }));
 
-  // Dark Mode Entities: Twinkling Stars, Wind Streaks, Night Fireflies
   const stars = Array.from({ length: 160 }, () => ({
     x: Math.random() * 1920,
     y: Math.random() * 1080,
@@ -116,7 +113,6 @@
     const sway = Math.sin(time * 1.35 + baseX * 0.01) * 0.065;
     ctx.rotate(sway);
 
-    // Trunk
     ctx.fillStyle = isDark ? '#091122' : '#78350f';
     ctx.beginPath();
     ctx.moveTo(-16, 0);
@@ -126,7 +122,6 @@
     ctx.closePath();
     ctx.fill();
 
-    // Canopy clusters
     const foliageColors = isDark
       ? ['#0d1930', '#122240', '#0a1426']
       : ['#16a34a', '#22c55e', '#15803d'];
@@ -151,7 +146,6 @@
     bgCtx.clearRect(0, 0, bgW, bgH);
 
     if (currentTheme === 'light') {
-      // Strong, Vibrant Sky Gradient for GA-SA World
       const skyGrad = bgCtx.createLinearGradient(0, 0, 0, bgH);
       skyGrad.addColorStop(0, '#38bdf8');
       skyGrad.addColorStop(0.52, '#bae6fd');
@@ -159,7 +153,6 @@
       bgCtx.fillStyle = skyGrad;
       bgCtx.fillRect(0, 0, bgW, bgH);
 
-      // Vibrant Pulsing Sunbeams from top-left
       const pulse = 0.22 + Math.sin(t * 1.6) * 0.07;
       bgCtx.save();
       bgCtx.translate(70, 65);
@@ -185,7 +178,6 @@
       bgCtx.fill();
       bgCtx.restore();
 
-      // Crisp Drifting Clouds
       clouds.forEach(c => {
         c.x += c.speed;
         if (c.x - 130 > bgW) c.x = -130;
@@ -202,15 +194,12 @@
         bgCtx.restore();
       });
 
-      // Swinging Left & Right Trees
       drawSwingingTree(bgCtx, 55, bgH - 22, 1.05, t, false);
       drawSwingingTree(bgCtx, bgW - 60, bgH - 22, 1.15, t + 1.2, false);
 
-      // Vibrant Green Meadow Ground
       bgCtx.fillStyle = '#22c55e';
       bgCtx.fillRect(0, bgH - 36, bgW, 36);
 
-      // Wave-swaying Vivid Flowers & Grass
       meadowFlowers.forEach(f => {
         const fx = f.xRatio * bgW;
         const fy = bgH - 28;
@@ -232,7 +221,6 @@
         bgCtx.fill();
       });
 
-      // Falling Petals / Leaves
       petals.forEach(p => {
         p.y += p.vy;
         p.x += p.vx + Math.sin(t * 2 + p.phase) * 0.65;
@@ -251,7 +239,6 @@
         bgCtx.restore();
       });
 
-      // Flapping Butterflies
       bgButterflies.forEach(b => {
         b.x += b.vx;
         b.y += Math.sin(t * 2.4 + b.phase) * 0.9;
@@ -272,7 +259,6 @@
         bgCtx.restore();
       });
 
-      // Floating Fairy Lights
       fairyLights.forEach(fl => {
         fl.y -= fl.speedY;
         fl.x += Math.sin(t * 1.5 + fl.phase) * 0.4;
@@ -289,7 +275,6 @@
       });
 
     } else {
-      // Dark Mode: Deep Blue to Purple Night Sky
       const nightGrad = bgCtx.createLinearGradient(0, 0, 0, bgH);
       nightGrad.addColorStop(0, '#070d1f');
       nightGrad.addColorStop(0.55, '#111936');
@@ -297,7 +282,6 @@
       bgCtx.fillStyle = nightGrad;
       bgCtx.fillRect(0, 0, bgW, bgH);
 
-      // Twinkling Stars
       stars.forEach(s => {
         const sx = s.x % bgW;
         const sy = s.y % (bgH * 0.85);
@@ -308,7 +292,6 @@
         bgCtx.fill();
       });
 
-      // Flowing Luminous Wind Streaks
       windStreaks.forEach(ws => {
         ws.x += ws.speed;
         if (ws.x - ws.len > bgW) ws.x = -ws.len;
@@ -328,7 +311,6 @@
         bgCtx.stroke();
       });
 
-      // Swinging Night Silhouette Trees & Grass
       drawSwingingTree(bgCtx, 55, bgH - 20, 1.05, t, true);
       drawSwingingTree(bgCtx, bgW - 60, bgH - 20, 1.15, t + 1.1, true);
 
@@ -346,7 +328,6 @@
         bgCtx.stroke();
       });
 
-      // Glowing Neon Fireflies Swarm
       nightFireflies.forEach(ff => {
         ff.x += ff.vx + Math.sin(t * 1.4 + ff.phase) * 0.45;
         ff.y += ff.vy + Math.cos(t * 1.2 + ff.phase) * 0.35;
@@ -445,28 +426,27 @@
   });
 
   const closeAndHomeBtn = document.getElementById('close-and-home-btn');
-if (closeAndHomeBtn) {
-  closeAndHomeBtn.addEventListener('click', () => {
-    chaptersJourney.classList.remove('unlocked');
+  if (closeAndHomeBtn) {
+    closeAndHomeBtn.addEventListener('click', () => {
+      chaptersJourney.classList.remove('unlocked');
 
-    // Reset kartu sampul bab agar siap dibuka lagi saat mulai ulang
-    deckCards.forEach(deck => {
-      deck.classList.remove('is-opened');
-      deck.setAttribute('aria-expanded', 'false');
-      const pill = deck.querySelector('.deck-cta-pill');
-      if (pill) pill.textContent = '✨ Ketuk Kartu untuk Membuka Materi';
-    });
-
-    document.querySelectorAll('.chapter-content-tray').forEach(tray => {
-      tray.classList.remove('revealed');
-      tray.querySelectorAll('.game-card, .sim-stage-card').forEach(c => {
-        c.classList.remove('dealt');
+      deckCards.forEach(deck => {
+        deck.classList.remove('is-opened');
+        deck.setAttribute('aria-expanded', 'false');
+        const pill = deck.querySelector('.deck-cta-pill');
+        if (pill) pill.textContent = '✨ Ketuk Kartu untuk Membuka Materi';
       });
-    });
 
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-}
+      document.querySelectorAll('.chapter-content-tray').forEach(tray => {
+        tray.classList.remove('revealed');
+        tray.querySelectorAll('.game-card, .sim-stage-card').forEach(c => {
+          c.classList.remove('dealt');
+        });
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
 
   document.querySelectorAll('.nav-link').forEach(link => {
     link.addEventListener('click', (e) => {
@@ -552,7 +532,7 @@ if (closeAndHomeBtn) {
     },
     cooling: {
       title: '🌡️ Cooling Schedule & Kriteria Metropolis (SA)',
-      def: 'Jadwal penurunan suhu bertahap pada Simulated Annealing. Saat suhu T tinggi, probabilitas exp(-Δf/T) mengizinkan langkah yang sedikit memperburuk skor untuk keluar dari jebakan lokal.',
+      def: 'Jadwal penurunan suhu bertahap pada Simulated Annealing. Saat suhu T tinggi, probabilitas exp(−Δf / T) mengizinkan langkah yang sedikit memperburuk skor untuk keluar dari jebakan lokal.',
       analogy: '⚔️ Analogi: Pandai besi memanaskan pedang hingga membara agar mudah ditempa ulang bentuknya, lalu mendinginkannya perlahan agar bilah baja mengunci kuat.'
     }
   };
@@ -640,7 +620,7 @@ if (closeAndHomeBtn) {
   renderMiniSandbox();
 
   /* =========================================================================
-     6. SHARED 2D GAME CANVAS DRAWING HELPERS (CRISP SOLID TEXT, NO GLOW!)
+     6. SHARED 2D GAME CANVAS DRAWING HELPERS
      ========================================================================= */
   const TASK_COLORS = {
     T1: '#2563eb',
@@ -1201,7 +1181,7 @@ if (closeAndHomeBtn) {
     },
     {
       title: 'Langkah 3: Fase 2 SA — Tembakan Bola Api Operator Tetangga',
-      desc: 'Tungku Pandai Besi SA menembakkan bola api ketetanggaan ke tumpukan VM! Saat suhu masih panas, kriteria Metropolis exp(-Δf/T) mengizinkan pertukaran berani untuk lolos dari local optima.',
+      desc: 'Tungku Pandai Besi SA menembakkan bola api ketetanggaan ke tumpukan VM! Saat suhu masih panas, kriteria Metropolis exp(−Δf / T) mengizinkan pertukaran berani untuk lolos dari local optima.',
       narrator: '🔥 Bola api SA menyambar 2 balok tugas di VM agar melayang bertukar posisi! Suhu mulai turun...',
       stacks: [
         [{ id: 'T1', w: 4 }, { id: 'T3', w: 4 }, { id: 'T4', w: 4 }],
@@ -1559,32 +1539,32 @@ if (closeAndHomeBtn) {
       desc: 'Inspektur EO menyambar tugas dari VM terpadat dan memindahkannya ke VM-1, sedangkan Tungku SA menembakkan bola api Swap & Insertion untuk meratakan puncak VM-3.',
       narrator: '🔥 Ronde 3: Inspektur EO & Tungku SA menyempurnakan susunan balok hingga detik terakhir!',
       psoStacks: [
-        [{ id: 'T1', w: 4 }, { id: 'T2', w: 6 }, { id: 'T3', w: 8 }, { id: 'T8', w: 1 }],
-        [{ id: 'T4', w: 4 }, { id: 'T5', w: 6 }, { id: 'T7', w: 2 }],
-        [{ id: 'T6', w: 4 }]
+        [{ id: 'T1', w: 4 }, { id: 'T2', w: 6 }, { id: 'T3', w: 8 }],
+        [{ id: 'T4', w: 4 }, { id: 'T5', w: 6 }],
+        [{ id: 'T6', w: 4 }, { id: 'T7', w: 2 }, { id: 'T8', w: 1 }]
       ],
       gasaStacks: [
-        [{ id: 'T2', w: 6 }, { id: 'T3', w: 8 }, { id: 'T5', w: 6 }],
-        [{ id: 'T1', w: 4 }, { id: 'T4', w: 4 }, { id: 'T7', w: 2 }],
-        [{ id: 'T6', w: 4 }, { id: 'T8', w: 1 }]
+        [{ id: 'T1', w: 4 }, { id: 'T2', w: 6 }, { id: 'T3', w: 8 }, { id: 'T8', w: 1 }],
+        [{ id: 'T4', w: 4 }, { id: 'T5', w: 6 }],
+        [{ id: 'T6', w: 4 }, { id: 'T7', w: 2 }]
       ],
-      psoMakespan: 12.0,
-      gasaMakespan: 10.0,
+      psoMakespan: 13.0,
+      gasaMakespan: 12.0,
       finished: false
     },
     {
-      title: 'Ronde 4 (Final): Penobatan Algoritma Unggul Studi Kasus!',
-      desc: 'Hybrid PSO-EO mengunci jadwal akhir [11.0s, 9.0s, 8.0s] (Makespan 11.0s), sedangkan Hybrid GA-SA mencapai keseimbangan absolut [10.0s, 10.0s, 10.0s] (Makespan 10.0s) dan meraih mahkota juara!',
-      narrator: '🏆 HASIL AKHIR: HYBRID GA-SA UNGGUL (10.0s vs 11.0s) berkat pemerataan beban 3 VM yang identik!',
+      title: 'Ronde 4: Hasil Akhir — GA-SA Unggul Tipis (10.0s vs 11.0s)',
+      desc: 'GA-SA berhasil mencapai kesetimbangan sempurna [10.0s, 10.0s, 10.0s] (Degree of Imbalance = 0), sementara PSO-EO berhenti di [11.0s, 9.0s, 8.0s]. Selisih 1 detik karena EO tidak memiliki operator Inversion.',
+      narrator: '🏆 Ronde 4: GA-SA menang tipis! 10.0s vs 11.0s. Cek panel "Pemenang" di bawah untuk analisis lengkap.',
       psoStacks: [
-        [{ id: 'T2', w: 6 }, { id: 'T3', w: 8 }, { id: 'T5', w: 6 }, { id: 'T7', w: 2 }],
+        [{ id: 'T2', w: 6 }, { id: 'T3', w: 8 }],
         [{ id: 'T1', w: 4 }, { id: 'T4', w: 4 }, { id: 'T8', w: 1 }],
-        [{ id: 'T6', w: 4 }]
+        [{ id: 'T5', w: 6 }, { id: 'T6', w: 4 }, { id: 'T7', w: 2 }]
       ],
       gasaStacks: [
-        [{ id: 'T2', w: 6 }, { id: 'T3', w: 8 }, { id: 'T5', w: 6 }],
-        [{ id: 'T1', w: 4 }, { id: 'T4', w: 4 }, { id: 'T7', w: 2 }],
-        [{ id: 'T6', w: 4 }, { id: 'T8', w: 1 }]
+        [{ id: 'T1', w: 4 }, { id: 'T2', w: 6 }, { id: 'T3', w: 8 }, { id: 'T8', w: 1 }],
+        [{ id: 'T4', w: 4 }, { id: 'T5', w: 6 }],
+        [{ id: 'T6', w: 4 }, { id: 'T7', w: 2 }, { id: 'T8', w: 0 }]
       ],
       psoMakespan: 11.0,
       gasaMakespan: 10.0,
@@ -1600,75 +1580,69 @@ if (closeAndHomeBtn) {
     document.getElementById('arena-step-badge').textContent = `Ronde ${arenaStepIdx + 1} / ${arenaSteps.length}`;
     document.getElementById('arena-detail-title').textContent = step.title;
     document.getElementById('arena-detail-desc').textContent = step.desc;
-    document.getElementById('arena-winner-box').style.display = step.finished ? 'flex' : 'none';
+    const winnerBox = document.getElementById('arena-winner-box');
+    if (step.finished) {
+      winnerBox.style.display = 'block';
+    } else {
+      winnerBox.style.display = 'none';
+    }
   }
 
   function renderArenaCanvas(ctx, W, H, ts) {
     const t = ts * 0.001;
     const step = arenaSteps[arenaStepIdx];
-    drawStageBackground(ctx, W, H, `ARENA ADU HASIL FLASH SALE (8 TUGAS) — Ronde ${arenaStepIdx + 1}/${arenaSteps.length}`);
+    drawStageBackground(ctx, W, H, `ARENA ADU HASIL — Ronde ${arenaStepIdx + 1}/${arenaSteps.length}: PSO-EO vs GA-SA`);
 
-    const midX = W / 2;
-    ctx.strokeStyle = '#475569';
-    ctx.lineWidth = 2.5;
-    ctx.setLineDash([8, 6]);
+    const halfW = W / 2;
+    const leftCx = halfW * 0.5;
+    const rightCx = halfW + halfW * 0.5;
+
+    ctx.save();
+    ctx.strokeStyle = '#facc15';
+    ctx.lineWidth = 3;
+    ctx.setLineDash([8, 8]);
     ctx.beginPath();
-    ctx.moveTo(midX, 64);
-    ctx.lineTo(midX, H - 70);
+    ctx.moveTo(halfW, 70);
+    ctx.lineTo(halfW, H - 80);
     ctx.stroke();
-    ctx.setLineDash([]);
+    ctx.restore();
 
-    drawRoundedRect(ctx, 24, 66, midX - 42, 34, 10);
-    ctx.fillStyle = '#1e3a8a';
-    ctx.fill();
-    ctx.fillStyle = '#ffffff';
-    ctx.font = '700 14px "Fredoka", sans-serif';
+    ctx.fillStyle = '#38bdf8';
+    ctx.font = '700 15px "Fredoka", sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(`🐦 HYBRID PSO-EO • Makespan: ${step.psoMakespan.toFixed(1)}s`, 24 + (midX - 42) / 2, 83);
+    ctx.fillText('🐦 HYBRID PSO-EO', halfW * 0.5, 82);
+    ctx.fillStyle = '#34d399';
+    ctx.fillText('🦋 HYBRID GA-SA', halfW + halfW * 0.5, 82);
 
-    drawRoundedRect(ctx, midX + 18, 66, midX - 42, 34, 10);
-    ctx.fillStyle = '#065f46';
-    ctx.fill();
-    ctx.fillStyle = '#ffffff';
-    ctx.fillText(`🦋🔥 HYBRID GA-SA • Makespan: ${step.gasaMakespan.toFixed(1)}s`, midX + 18 + (midX - 42) / 2, 83);
-
-    if (step.finished) {
-      const crownY = 114 + Math.sin(t * 4) * 3;
-      drawRoundedRect(ctx, midX + 45, crownY, midX - 96, 30, 10);
-      ctx.fillStyle = '#f59e0b';
-      ctx.fill();
-      ctx.strokeStyle = '#ffffff';
-      ctx.lineWidth = 2;
-      ctx.stroke();
-      ctx.fillStyle = '#0f172a';
-      ctx.font = '700 13.5px "Fredoka", sans-serif';
-      ctx.fillText('🏆 ALGORITMA UNGGUL (10.0s SEIMBANG)', midX + 45 + (midX - 96) / 2, crownY + 15);
-    }
+    ctx.fillStyle = '#0f172a';
+    ctx.font = '700 14px "Fredoka", sans-serif';
+    ctx.fillText(`Makespan: ${step.psoMakespan.toFixed(1)}s`, halfW * 0.5, 102);
+    ctx.fillText(`Makespan: ${step.gasaMakespan.toFixed(1)}s`, halfW + halfW * 0.5, 102);
 
     const baseY = H - 130;
-    const subVmW = Math.min(106, (midX - 70) / 3.2);
+    const vmWidth = Math.min(140, halfW * 0.24);
 
-    const psoCenters = [W * 0.11, W * 0.25, W * 0.39];
+    const leftVMx = [halfW * 0.16, halfW * 0.50, halfW * 0.84];
     drawVMServersAndStacks(ctx, {
-      vmCentersX: psoCenters,
+      vmCentersX: leftVMx,
       baseY,
-      vmWidth: subVmW,
+      vmWidth,
       stacks: step.psoStacks,
       speeds: arenaSpeeds,
-      pxPerSec: 12.5,
+      pxPerSec: 11,
       timeSec: t
     });
 
-    const gasaCenters = [W * 0.61, W * 0.75, W * 0.89];
+    const rightVMx = [halfW + halfW * 0.16, halfW + halfW * 0.50, halfW + halfW * 0.84];
     drawVMServersAndStacks(ctx, {
-      vmCentersX: gasaCenters,
+      vmCentersX: rightVMx,
       baseY,
-      vmWidth: subVmW,
+      vmWidth,
       stacks: step.gasaStacks,
       speeds: arenaSpeeds,
-      pxPerSec: 12.5,
-      timeSec: t + 0.5
+      pxPerSec: 11,
+      timeSec: t
     });
 
     drawLiveNarratorBanner(ctx, W, H, step.narrator);
@@ -1698,45 +1672,62 @@ if (closeAndHomeBtn) {
       arenaAutoTimer = setInterval(() => {
         arenaStepIdx = (arenaStepIdx + 1) % arenaSteps.length;
         updateArenaUI();
-      }, 2800);
+      }, 3200);
     }
   });
   updateArenaUI();
 
   /* =========================================================================
-     10. FULLSCREEN THEATER POP-UP CONTROLLER & UNIFIED ANIMATION LOOP
+     10. UNIFIED RENDER LOOP FOR ALL CANVASES
+     ========================================================================= */
+  const canvasPso = document.getElementById('canvas-pso');
+  const canvasGasa = document.getElementById('canvas-gasa');
+  const canvasArena = document.getElementById('canvas-arena');
+  const ctxPso = canvasPso.getContext('2d');
+  const ctxGasa = canvasGasa.getContext('2d');
+  const ctxArena = canvasArena.getContext('2d');
+
+  function renderMainLoop(ts) {
+    renderPsoCanvas(ctxPso, canvasPso.width, canvasPso.height, ts);
+    renderGasaCanvas(ctxGasa, canvasGasa.width, canvasGasa.height, ts);
+    renderArenaCanvas(ctxArena, canvasArena.width, canvasArena.height, ts);
+    requestAnimationFrame(renderMainLoop);
+  }
+  requestAnimationFrame(renderMainLoop);
+
+  /* =========================================================================
+     11. THEATER MODAL CONTROLLER
      ========================================================================= */
   const theaterModal = document.getElementById('theater-modal');
   const theaterCanvas = document.getElementById('theater-canvas');
   const theaterCtx = theaterCanvas.getContext('2d');
-  const theaterTitle = document.getElementById('theater-modal-title');
   const theaterNarrator = document.getElementById('theater-narrator');
   const theaterExtraOps = document.getElementById('theater-extra-ops');
+  let theaterMode = null;
+  let theaterOpen = false;
 
-  let activeTheaterSim = null;
-  let theaterAutoTimer = null;
+  document.querySelectorAll('[data-open-theater]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const mode = btn.getAttribute('data-open-theater');
+      openTheater(mode);
+    });
+  });
 
-  function openTheater(simType) {
-    activeTheaterSim = simType;
+  function openTheater(mode) {
+    theaterMode = mode;
+    theaterOpen = true;
     theaterModal.classList.add('open');
-    theaterExtraOps.style.display = simType === 'gasa' ? 'flex' : 'none';
-    const titles = {
-      pso: '🎬 Mode Teater Layar Penuh — Simulasi Hybrid PSO-EO',
-      gasa: '🎬 Mode Teater Layar Penuh — Simulasi Hybrid GA-SA',
-      arena: '🎬 Mode Teater Layar Penuh — Arena Adu Hasil Flash Sale'
-    };
-    theaterTitle.textContent = titles[simType];
-    syncTheaterNarrator();
+    theaterExtraOps.style.display = mode === 'gasa' ? 'flex' : 'none';
+    document.getElementById('theater-modal-title').textContent =
+      mode === 'pso' ? '🎬 Mode Teater: Hybrid PSO-EO' :
+      mode === 'gasa' ? '🎬 Mode Teater: Hybrid GA-SA' :
+      '🎬 Mode Teater: Arena Adu Hasil';
   }
 
   function closeTheater() {
-    activeTheaterSim = null;
+    theaterOpen = false;
     theaterModal.classList.remove('open');
-    if (theaterAutoTimer) {
-      clearInterval(theaterAutoTimer);
-      theaterAutoTimer = null;
-      document.getElementById('theater-auto').textContent = '▶️ Auto Play';
-    }
   }
 
   function syncTheaterNarrator() {
@@ -1764,78 +1755,44 @@ if (closeAndHomeBtn) {
   });
 
   document.getElementById('theater-prev').addEventListener('click', () => {
-    if (activeTheaterSim === 'pso') document.getElementById('pso-prev').click();
-    if (activeTheaterSim === 'gasa') document.getElementById('gasa-prev').click();
-    if (activeTheaterSim === 'arena') document.getElementById('arena-prev').click();
-    syncTheaterNarrator();
+    if (theaterMode === 'pso') { psoStepIdx = (psoStepIdx - 1 + psoSteps.length) % psoSteps.length; updatePsoUI(); }
+    else if (theaterMode === 'gasa') { gasaStepIdx = (gasaStepIdx - 1 + gasaSteps.length) % gasaSteps.length; updateGasaUI(); }
+    else if (theaterMode === 'arena') { arenaStepIdx = (arenaStepIdx - 1 + arenaSteps.length) % arenaSteps.length; updateArenaUI(); }
   });
-
   document.getElementById('theater-next').addEventListener('click', () => {
-    if (activeTheaterSim === 'pso') document.getElementById('pso-next').click();
-    if (activeTheaterSim === 'gasa') document.getElementById('gasa-next').click();
-    if (activeTheaterSim === 'arena') document.getElementById('arena-next').click();
-    syncTheaterNarrator();
+    if (theaterMode === 'pso') { psoStepIdx = (psoStepIdx + 1) % psoSteps.length; updatePsoUI(); }
+    else if (theaterMode === 'gasa') { gasaStepIdx = (gasaStepIdx + 1) % gasaSteps.length; updateGasaUI(); }
+    else if (theaterMode === 'arena') { arenaStepIdx = (arenaStepIdx + 1) % arenaSteps.length; updateArenaUI(); }
   });
-
   document.getElementById('theater-reset').addEventListener('click', () => {
-    if (activeTheaterSim === 'pso') document.getElementById('pso-reset').click();
-    if (activeTheaterSim === 'gasa') document.getElementById('gasa-reset').click();
-    if (activeTheaterSim === 'arena') document.getElementById('arena-reset').click();
-    syncTheaterNarrator();
+    if (theaterMode === 'pso') { psoStepIdx = 0; updatePsoUI(); }
+    else if (theaterMode === 'gasa') { gasaStepIdx = 0; updateGasaUI(); }
+    else if (theaterMode === 'arena') { arenaStepIdx = 0; updateArenaUI(); }
   });
 
-  document.getElementById('theater-auto').addEventListener('click', (e) => {
-    if (theaterAutoTimer) {
-      clearInterval(theaterAutoTimer);
-      theaterAutoTimer = null;
-      e.target.textContent = '▶️ Auto Play';
-    } else {
-      e.target.textContent = '⏸️ Jeda';
-      theaterAutoTimer = setInterval(() => {
-        document.getElementById('theater-next').click();
-      }, 2800);
+  function renderTheaterLoop(ts) {
+    if (theaterOpen) {
+      const mode = theaterMode;
+      const W = theaterCanvas.width;
+      const H = theaterCanvas.height;
+      if (mode === 'pso') {
+        renderPsoCanvas(theaterCtx, W, H, ts);
+        theaterNarrator.textContent = psoSteps[psoStepIdx].narrator;
+      } else if (mode === 'gasa') {
+        renderGasaCanvas(theaterCtx, W, H, ts);
+        theaterNarrator.textContent = gasaSteps[gasaStepIdx].narrator;
+      } else if (mode === 'arena') {
+        renderArenaCanvas(theaterCtx, W, H, ts);
+        theaterNarrator.textContent = arenaSteps[arenaStepIdx].narrator;
+      }
     }
-  });
+    requestAnimationFrame(renderTheaterLoop);
+  }
+  requestAnimationFrame(renderTheaterLoop);
 
   document.querySelectorAll('[data-theater-sa]').forEach(btn => {
     btn.addEventListener('click', () => {
       setSaOperator(btn.getAttribute('data-theater-sa'));
-      if (gasaStepIdx < 2) {
-        gasaStepIdx = 2;
-        updateGasaUI();
-        syncTheaterNarrator();
-      }
     });
-  });
-
-  const canvasPso = document.getElementById('canvas-pso');
-  const ctxPso = canvasPso.getContext('2d');
-  const canvasGasa = document.getElementById('canvas-gasa');
-  const ctxGasa = canvasGasa.getContext('2d');
-  const canvasArena = document.getElementById('canvas-arena');
-  const ctxArena = canvasArena.getContext('2d');
-
-  function renderAllSimulations(ts) {
-    renderPsoCanvas(ctxPso, canvasPso.width, canvasPso.height, ts);
-    renderGasaCanvas(ctxGasa, canvasGasa.width, canvasGasa.height, ts);
-    renderArenaCanvas(ctxArena, canvasArena.width, canvasArena.height, ts);
-
-    if (activeTheaterSim === 'pso') {
-      renderPsoCanvas(theaterCtx, theaterCanvas.width, theaterCanvas.height, ts);
-    } else if (activeTheaterSim === 'gasa') {
-      renderGasaCanvas(theaterCtx, theaterCanvas.width, theaterCanvas.height, ts);
-    } else if (activeTheaterSim === 'arena') {
-      renderArenaCanvas(theaterCtx, theaterCanvas.width, theaterCanvas.height, ts);
-    }
-
-    requestAnimationFrame(renderAllSimulations);
-  }
-  requestAnimationFrame(renderAllSimulations);
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      closeTheater();
-      glossaryModal.classList.remove('open');
-    }
   });
 })();
