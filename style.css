@@ -1253,3 +1253,20 @@
     .chapter-deck-card { padding: 28px 18px; }
     .theater-modal-box { padding: 12px; height: 95vh; }
   }
+
+sup, sub {
+    font-size: 0.72em;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+    /* Jangan sampai reset `* { text-shadow: none !important; }` merusak tampilan */
+    text-shadow: inherit;
+  }
+  sup { top: -0.48em; }
+  sub { bottom: -0.28em; }
+
+  /* Sedikit pengaman: pastikan elemen code/strong di dalam sup/sub tetap terbaca */
+  sup code, sub code,
+  sup strong, sub strong {
+    font-size: inherit;
+  }
