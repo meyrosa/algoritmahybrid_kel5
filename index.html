@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,500;0,700;0,800;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="bab1.css">
 </head>
 <body>
 
@@ -21,7 +22,7 @@
       <span>CloudMeta</span>
     </div>
     <nav class="nav-scroll-links" aria-label="Navigasi Bab">
-      <a href="#bab-1" class="nav-link">Bab 1: Cloud &amp; Jebakan</a>
+      <a href="#bab-1" class="nav-link">Bab 1: Apa Itu Hybrid?</a>
       <a href="#bab-2" class="nav-link">Bab 2: Hybrid PSO-EO</a>
       <a href="#bab-3" class="nav-link">Bab 3: Hybrid GA-SA</a>
       <a href="#bab-4" class="nav-link">Bab 4: Adu Studi Kasus</a>
@@ -50,90 +51,466 @@
     <!-- Chapters Container (Appears When "Ayo Kita Mulai" Is Pressed) -->
     <div id="chapters-journey" class="chapters-journey-container">
       <!-- =========================================================
-           BAB 1: PENGANTAR CLOUD & SINERGI HYBRID
+           BAB 1: APA ITU ALGORITMA HYBRID?
+           (Animasi & interaksi Bab 1 ada di bab1.js, gaya di bab1.css)
            ========================================================= -->
       <section id="bab-1" class="chapter-section">
         <div class="chapter-deck-wrapper">
           <div class="chapter-deck-card" data-deck="1" tabindex="0" role="button" aria-expanded="false">
             <span class="deck-corner-tag">KARTU BAB 1 / 4</span>
-            <span class="deck-icon-emblem">☁️⚖️</span>
-            <h2 class="deck-title">Bab 1 — Pengantar Cloud &amp; Sinergi Hybrid</h2>
+            <span class="deck-icon-emblem">🧩🤝</span>
+            <h2 class="deck-title">Bab 1 — Apa Itu Algoritma Hybrid?</h2>
             <p class="deck-desc">
-              Memahami mengapa membagi tugas di Cloud Computing tergolong masalah sulit (NP-Hard), tantangan beban kerja nyata, serta jebakan Local Optimum vs Global Optimum.
+              Dari algoritma tunggal minggu lalu menuju “tim gabungan”: pengertian, alasan, cara menggabungkan, dan medan uji yang dipakai di Bab 2–4.
             </p>
             <span class="deck-cta-pill">✨ Ketuk Kartu untuk Membuka Materi</span>
           </div>
         </div>
 
         <div class="chapter-content-tray" id="tray-1">
-          <!-- Card 1.1 -->
+
+          <!-- ===================== Card 1.1: Definisi + Analogi Tim SAR ===================== -->
           <article class="game-card">
             <div class="card-header-row">
               <span class="card-step-badge">Konsep 1.1</span>
-              <h3 class="card-title">Mengapa Penjadwalan Cloud Disebut Masalah NP-Hard?</h3>
+              <h3 class="card-title">Apa Itu Algoritma Hybrid?</h3>
             </div>
-            <p class="card-body-text">
-              Di pusat data komputasi awan (<em>Cloud Computing</em>), jutaan permintaan pengguna masuk bersamaan—mulai dari memproses pembayaran, merender video, hingga melatih model kecerdasan buatan. Tugas-tugas ini harus didistribusikan ke sekumpulan mesin virtual (<strong>Virtual Machine / VM</strong>) yang memiliki kapasitas prosesor dan kecepatan berbeda-beda.
-            </p>
-            <div class="analogy-box">
-              <div class="analogy-box-title">🛒 Analogi Kasir Supermarket</div>
-              Bayangkan ada <strong>3 kasir</strong> dengan kecepatan berbeda (Kasir 1 super cepat, Kasir 2 sedang, Kasir 3 lambat) dan <strong>20 keranjang belanja</strong> berisi jumlah barang yang beragam. Jika semua keranjang penuh ditumpuk di Kasir 1 sementara Kasir 2 dan 3 menganggur, pintu keluar toko akan macet total. Waktu hingga <strong>kasir terakhir selesai melayani pelanggannya</strong> itulah yang disebut
-              <button type="button" class="glossary-term" data-term="makespan">Makespan ℹ️</button>.
+
+            <div class="b1-bridge">
+              <span class="b1-bridge-item">🧍 Minggu lalu: <strong>algoritma tunggal</strong></span>
+              <span class="b1-bridge-arrow" aria-hidden="true">➜</span>
+              <span class="b1-bridge-item is-now">👥 Minggu ini: <strong>algoritma gabungan</strong></span>
             </div>
-            <p class="card-body-text">
-              Jika ada $N$ tugas dan $M$ mesin virtual, terdapat $M^N$ kemungkinan kombinasi jadwal. Untuk 50 tugas dan 10 VM saja, jumlah kombinasinya mencapai $10^{50}$—mustahil dicek satu per satu oleh komputer tercepat sekalipun. Oleh sebab itu, penjadwalan tugas cloud tergolong masalah <strong>NP-Hard</strong> yang membutuhkan pendekatan cerdas untuk menjaga
-              <button type="button" class="glossary-term" data-term="loadbalancing">Load Balancing ℹ️</button>.
+
+            <p class="b1-definition">
+              <strong>Algoritma hybrid</strong> = gabungan <mark>dua algoritma atau lebih</mark> dalam satu proses pencarian, agar <mark>kelebihan yang satu menutupi kelemahan yang lain</mark>.
             </p>
+
+            <div class="b1-equation" aria-label="Penjelajah ditambah Pemoles sama dengan Hybrid">
+              <div class="b1-eq-card is-explorer">
+                <span class="b1-eq-icon">🔭</span>
+                <span class="b1-eq-name">Penjelajah</span>
+                <span class="b1-eq-note">✅ luas · ⚠️ kasar</span>
+              </div>
+              <span class="b1-eq-op">+</span>
+              <div class="b1-eq-card is-polisher">
+                <span class="b1-eq-icon">🔬</span>
+                <span class="b1-eq-name">Pemoles</span>
+                <span class="b1-eq-note">✅ teliti · ⚠️ sempit</span>
+              </div>
+              <span class="b1-eq-op">=</span>
+              <div class="b1-eq-card is-hybrid">
+                <span class="b1-eq-icon">🤝</span>
+                <span class="b1-eq-name">Hybrid</span>
+                <span class="b1-eq-note">✅ luas <em>dan</em> teliti</span>
+              </div>
+            </div>
+
+            <div class="b1-stage" id="sar-stage">
+              <div class="sim-top-toolbar">
+                <div class="sim-stage-title">🚁🐕 Analogi Tim SAR: Mencari Pendaki yang Hilang</div>
+                <button type="button" class="theater-expand-btn b1-fs-btn">⛶ Layar Penuh</button>
+              </div>
+              <div class="b1-canvas-frame">
+                <canvas id="canvas-sar" class="sim-canvas" width="1280" height="720"></canvas>
+              </div>
+              <div class="sim-controls-bar">
+                <div class="btn-group">
+                  <button type="button" class="sim-btn" data-sar-mode="drone">🚁 Drone Saja</button>
+                  <button type="button" class="sim-btn" data-sar-mode="dog">🐕 Anjing Saja</button>
+                  <button type="button" class="sim-btn primary" data-sar-mode="hybrid">🤝 Tim Hybrid</button>
+                </div>
+              </div>
+              <div class="b1-scoreboard">
+                <div class="b1-score" data-sar-score="drone"><span>🚁 Drone saja</span><b>belum dicoba</b></div>
+                <div class="b1-score" data-sar-score="dog"><span>🐕 Anjing saja</span><b>belum dicoba</b></div>
+                <div class="b1-score" data-sar-score="hybrid"><span>🤝 Tim Hybrid</span><b>belum dicoba</b></div>
+              </div>
+              <div class="b1-legend">
+                <span>🚁 Drone = <strong>eksplorasi</strong> → peran PSO &amp; GA</span>
+                <span>🐕 Anjing = <strong>eksploitasi</strong> → peran EO &amp; SA</span>
+              </div>
+            </div>
+
+            <details class="speaker-notes">
+              <summary>🎤 Catatan Penjelas <span class="notes-hint">± 1,5 menit · tekan <kbd>N</kbd> untuk buka/tutup semua</span></summary>
+              <div class="notes-body">
+                <ol>
+                  <li><b>Pembuka:</b> <span class="say">“Minggu lalu kita sudah kenalan dengan algoritma tunggal, baik heuristik maupun metaheuristik. Masing-masing punya kelebihan, tapi juga kelemahan. Minggu ini kita bahas: bagaimana kalau mereka dijadikan satu tim?”</span></li>
+                  <li><b>Bacakan definisi</b> di kotak besar. Tekankan dua bagian yang di-<em>highlight</em>: <b>dua algoritma atau lebih</b> dan <b>saling menutupi kelemahan</b>.</li>
+                  <li><b>Tunjuk persamaan:</b> <span class="say">“Penjelajah kuat menyisir area yang luas, tapi hasilnya kasar. Pemoles teliti, tapi jangkauannya sempit. Kalau digabung, kita dapat dua-duanya.”</span></li>
+                  <li><b>Klik 🚁 Drone Saja:</b> <span class="say">“Drone cepat menyisir seluruh hutan dan menangkap sinyal panas. Tapi drone hanya tahu areanya, tidak bisa menunjuk titik pastinya.”</span></li>
+                  <li><b>Klik 🐕 Anjing Saja:</b> <span class="say">“Anjing pelacak sangat teliti, tapi ia mulai dari base camp dan mengikuti bau terkuat di dekatnya. Akhirnya ia terjebak di bekas api unggun. Ini sama seperti terjebak di <i>local optimum</i>.”</span></li>
+                  <li><b>Klik 🤝 Tim Hybrid:</b> <span class="say">“Drone mencari areanya, anjing mencari titik pastinya. Pendaki ketemu!”</span> Tunjuk papan skor di bawah kanvas untuk membandingkan ketiganya.</li>
+                  <li><b>Kaitkan ke materi:</b> drone = <b>eksplorasi</b> (peran PSO &amp; GA), anjing = <b>eksploitasi</b> (peran EO &amp; SA).</li>
+                  <li><b>Transisi:</b> <span class="say">“Kenapa satu algoritma saja tidak cukup? Kita lihat di peta berikut.”</span></li>
+                </ol>
+                <p class="notes-qa"><b>Kalau ditanya “apakah hybrid harus dua metaheuristik?”</b> Tidak harus. Bisa metaheuristik + metaheuristik, metaheuristik + heuristik (misalnya Greedy), atau metaheuristik + metode eksak. Syaratnya ada ≥ 2 strategi yang saling melengkapi.</p>
+              </div>
+            </details>
           </article>
 
-          <!-- Card 1.2: Mini Manual Scheduling Playground -->
+          <!-- ===================== Card 1.2: Kenapa digabung? Peta lembah ===================== -->
           <article class="game-card">
             <div class="card-header-row">
-              <span class="card-step-badge">Mini-Lab 1.2</span>
-              <h3 class="card-title">Coba Sendiri: Geser Tugas &amp; Tekan Angka Makespan!</h3>
+              <span class="card-step-badge">Konsep 1.2</span>
+              <h3 class="card-title">Kenapa Perlu Digabung? Tidak Ada Algoritma yang Sempurna</h3>
             </div>
-            <p class="card-body-text">
-              Klik tombol pada setiap paket tugas di bawah ini untuk memindahkannya antar <strong>VM-1 (Cepat: 2x)</strong>, <strong>VM-2 (Normal: 1x)</strong>, dan <strong>VM-3 (Hemat: 0.5x)</strong>. Perhatikan bahwa <strong>Makespan</strong> ditentukan oleh VM yang waktu selesainya paling lama!
+            <p class="card-body-text b1-lead">
+              Setiap algoritma punya dua “otot”:
+              <button type="button" class="glossary-term" data-term="eksplorasi">🔭 Eksplorasi ℹ️</button>
+              dan
+              <button type="button" class="glossary-term" data-term="eksploitasi">🔬 Eksploitasi ℹ️</button>.
+              Jarang ada yang kuat di keduanya.
             </p>
-            <div class="mini-sandbox-grid" id="mini-sandbox-container"></div>
-            <div class="analogy-box" id="mini-sandbox-score" style="margin-top:16px;">
-              ⏱️ <strong>Makespan Saat Ini: 14.0 detik</strong> — Coba pindahkan tugas berat dari VM-3 agar semua VM selesai hampir bersamaan!
+
+            <div class="b1-stage" id="land-stage">
+              <div class="sim-top-toolbar">
+                <div class="sim-stage-title">⛰️ Peta Lembah: Siapa yang Menemukan Titik Terendah?</div>
+                <button type="button" class="theater-expand-btn b1-fs-btn">⛶ Layar Penuh</button>
+              </div>
+              <div class="b1-canvas-frame">
+                <canvas id="canvas-land" class="sim-canvas" width="1280" height="720"></canvas>
+              </div>
+              <div class="sim-controls-bar">
+                <div class="btn-group">
+                  <button type="button" class="sim-btn" data-land-mode="polish">🔬 Pemoles Saja</button>
+                  <button type="button" class="sim-btn" data-land-mode="explore">🔭 Penjelajah Saja</button>
+                  <button type="button" class="sim-btn primary" data-land-mode="hybrid">🤝 Hybrid</button>
+                </div>
+              </div>
+              <div class="b1-scoreboard">
+                <div class="b1-score" data-land-score="polish"><span>🔬 Pemoles saja</span><b>belum dicoba</b></div>
+                <div class="b1-score" data-land-score="explore"><span>🔭 Penjelajah saja</span><b>belum dicoba</b></div>
+                <div class="b1-score" data-land-score="hybrid"><span>🤝 Hybrid</span><b>belum dicoba</b></div>
+              </div>
+              <div class="b1-legend">
+                <span>🔬 Pemoles (satu solusi): <strong>EO, SA</strong></span>
+                <span>🔭 Penjelajah (banyak agen): <strong>PSO, GA</strong></span>
+                <span>🏆 = <button type="button" class="glossary-term" data-term="optima">Global Optimum ℹ️</button> · skor makin kecil makin baik</span>
+              </div>
             </div>
+
+            <details class="speaker-notes">
+              <summary>🎤 Catatan Penjelas <span class="notes-hint">± 1,5 menit</span></summary>
+              <div class="notes-body">
+                <ol>
+                  <li><b>Jelaskan peta:</b> <span class="say">“Anggap grafik ini peta semua kemungkinan jawaban. Makin rendah, makin bagus. Ada beberapa lembah lokal, dan satu lembah terdalam, yaitu global optimum.”</span></li>
+                  <li><b>Klik 🔬 Pemoles Saja:</b> <span class="say">“Pencarian lokal turun selangkah demi selangkah dengan teliti, lalu berhenti di lembah terdekat. Ia mengira sudah dapat yang terbaik, padahal skornya 64, jauh dari 24.”</span> Inilah <i>local optimum</i>.</li>
+                  <li><b>Klik 🔭 Penjelajah Saja:</b> <span class="say">“Algoritma berbasis populasi menyebar ke seluruh peta dan cepat menemukan wilayah lembah terdalam, tapi tidak turun sampai dasar. Skornya sekitar 32.”</span></li>
+                  <li><b>Klik 🤝 Hybrid:</b> <span class="say">“Penjelajah menemukan wilayahnya, lalu pemoles turun sampai dasar. Skornya 24, global optimum.”</span></li>
+                  <li><b>Tekankan:</b> eksplorasi = <b>menjelajah luas</b>, eksploitasi = <b>menggali dalam</b>. Hybrid menyeimbangkan keduanya.</li>
+                  <li><b>Transisi:</b> <span class="say">“Lalu pasangan mana yang kami pilih?”</span></li>
+                </ol>
+                <p class="notes-qa"><b>Kalau ditanya dasar teorinya:</b> <i>No Free Lunch Theorem</i> (Wolpert &amp; Macready, 1997): tidak ada satu algoritma optimasi yang paling unggul untuk semua jenis masalah. Itulah motivasi menggabungkan algoritma.<br>
+                <b>Supaya jujur:</b> animasi ini ilustrasi konsep, bukan hasil menjalankan PSO/GA sungguhan.</p>
+              </div>
+            </details>
           </article>
 
-          <!-- Card 1.3: Local vs Global Optimum -->
+          <!-- ===================== Card 1.3: Dua pasangan kita ===================== -->
           <article class="game-card">
             <div class="card-header-row">
               <span class="card-step-badge">Konsep 1.3</span>
-              <h3 class="card-title">Jebakan Lembah Palsu: Local Optimum vs Global Optimum</h3>
+              <h3 class="card-title">Dua Pasangan Hybrid yang Kita Bahas</h3>
+            </div>
+            <p class="card-body-text b1-lead">
+              Kunci memilih pasangan: <strong>kelemahan</strong> yang satu harus <strong>ditutupi</strong> kelebihan pasangannya.
+            </p>
+
+            <div class="b1-pair-label">Pasangan 1 → dibahas di Bab 2</div>
+            <div class="b1-pair" data-pair="psoeo">
+              <div class="b1-algo">
+                <div class="b1-algo-head"><span class="b1-algo-icon">🐦</span><div><b>PSO</b><small>Particle Swarm Optimization</small></div></div>
+                <p class="b1-algo-pro">✅ Cepat menemukan wilayah bagus</p>
+                <p class="b1-algo-con">⚠️ Mudah konvergensi dini (terjebak)</p>
+                <div class="b1-stat is-explore"><span>Eksplorasi</span><div class="b1-bar"><i style="--v:4"></i></div></div>
+                <div class="b1-stat is-exploit"><span>Eksploitasi</span><div class="b1-bar"><i style="--v:2"></i></div></div>
+              </div>
+              <span class="b1-pair-op" aria-hidden="true">+</span>
+              <div class="b1-algo">
+                <div class="b1-algo-head"><span class="b1-algo-icon">⚡</span><div><b>EO</b><small>Extremal Optimization</small></div></div>
+                <p class="b1-algo-pro">✅ Langsung membetulkan bagian terburuk</p>
+                <p class="b1-algo-con">⚠️ Satu solusi, jangkauan sempit</p>
+                <div class="b1-stat is-explore"><span>Eksplorasi</span><div class="b1-bar"><i style="--v:2"></i></div></div>
+                <div class="b1-stat is-exploit"><span>Eksploitasi</span><div class="b1-bar"><i style="--v:4"></i></div></div>
+              </div>
+              <button type="button" class="b1-merge-btn" data-merge="psoeo">⚡ Gabungkan!</button>
+              <div class="b1-algo is-hybrid">
+                <div class="b1-hybrid-placeholder"><span>❔</span>hasil gabungan</div>
+                <div class="b1-hybrid-content">
+                  <div class="b1-algo-head"><span class="b1-algo-icon">🐦⚡</span><div><b>PSO-EO</b><small>Hybrid · Bab 2</small></div></div>
+                  <p class="b1-algo-pro">✅ Kawanan menjelajah, EO menendang keluar dari jebakan</p>
+                  <div class="b1-stat is-explore"><span>Eksplorasi</span><div class="b1-bar"><i style="--v:4"></i></div></div>
+                  <div class="b1-stat is-exploit"><span>Eksploitasi</span><div class="b1-bar"><i style="--v:4"></i></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="b1-pair-label">Pasangan 2 → dibahas di Bab 3</div>
+            <div class="b1-pair" data-pair="gasa">
+              <div class="b1-algo">
+                <div class="b1-algo-head"><span class="b1-algo-icon">🦋</span><div><b>GA</b><small>Genetic Algorithm</small></div></div>
+                <p class="b1-algo-pro">✅ Populasi beragam, jelajah sangat luas</p>
+                <p class="b1-algo-con">⚠️ Lambat menyempurnakan solusi</p>
+                <div class="b1-stat is-explore"><span>Eksplorasi</span><div class="b1-bar"><i style="--v:5"></i></div></div>
+                <div class="b1-stat is-exploit"><span>Eksploitasi</span><div class="b1-bar"><i style="--v:2"></i></div></div>
+              </div>
+              <span class="b1-pair-op" aria-hidden="true">+</span>
+              <div class="b1-algo">
+                <div class="b1-algo-head"><span class="b1-algo-icon">🔥</span><div><b>SA</b><small>Simulated Annealing</small></div></div>
+                <p class="b1-algo-pro">✅ Bisa kabur dari local optimum</p>
+                <p class="b1-algo-con">⚠️ Satu solusi, butuh waktu lama</p>
+                <div class="b1-stat is-explore"><span>Eksplorasi</span><div class="b1-bar"><i style="--v:3"></i></div></div>
+                <div class="b1-stat is-exploit"><span>Eksploitasi</span><div class="b1-bar"><i style="--v:4"></i></div></div>
+              </div>
+              <button type="button" class="b1-merge-btn" data-merge="gasa">⚡ Gabungkan!</button>
+              <div class="b1-algo is-hybrid">
+                <div class="b1-hybrid-placeholder"><span>❔</span>hasil gabungan</div>
+                <div class="b1-hybrid-content">
+                  <div class="b1-algo-head"><span class="b1-algo-icon">🦋🔥</span><div><b>GA-SA</b><small>Hybrid · Bab 3</small></div></div>
+                  <p class="b1-algo-pro">✅ GA mencari kandidat, SA memoles &amp; kabur dari jebakan</p>
+                  <div class="b1-stat is-explore"><span>Eksplorasi</span><div class="b1-bar"><i style="--v:5"></i></div></div>
+                  <div class="b1-stat is-exploit"><span>Eksploitasi</span><div class="b1-bar"><i style="--v:4"></i></div></div>
+                </div>
+              </div>
+            </div>
+            <p class="b1-footnote">Bar = ilustrasi kualitatif karakter umum tiap algoritma, bukan hasil pengukuran.</p>
+
+            <details class="speaker-notes">
+              <summary>🎤 Catatan Penjelas <span class="notes-hint">± 1 menit</span></summary>
+              <div class="notes-body">
+                <ol>
+                  <li><b>Prinsip:</b> <span class="say">“Kami memilih dua pasangan dengan prinsip yang sama: kelemahan yang satu ditutupi kelebihan pasangannya.”</span></li>
+                  <li><b>PSO + EO:</b> <span class="say">“PSO cepat karena kawanannya saling berbagi informasi. Tapi karena saling ikut, mereka bisa berkumpul terlalu cepat di satu titik, namanya konvergensi dini. EO bekerja pada satu solusi: mencari bagian yang paling buruk lalu menggantinya. EO-lah yang ‘menendang’ PSO keluar dari jebakan.”</span> → <b>klik ⚡ Gabungkan!</b></li>
+                  <li><b>GA + SA:</b> <span class="say">“GA menjelajah luas lewat seleksi, crossover, dan mutasi, tapi di akhir lambat menyempurnakan solusi. SA memoles satu solusi dan berani menerima solusi yang lebih buruk untuk sementara saat suhunya masih tinggi, sehingga bisa kabur dari local optimum.”</span> → <b>klik ⚡ Gabungkan!</b></li>
+                  <li><b>Arahkan:</b> <span class="say">“Cara kerja detailnya akan dijelaskan di Bab 2 untuk PSO-EO dan Bab 3 untuk GA-SA.”</span></li>
+                </ol>
+                <p class="notes-qa"><b>Kalau ditanya angka pada bar:</b> itu ilustrasi kualitatif dari karakter umum tiap algoritma (materi minggu lalu), bukan hasil eksperimen.</p>
+              </div>
+            </details>
+          </article>
+
+          <!-- ===================== Card 1.4: Pola penggabungan ===================== -->
+          <article class="game-card">
+            <div class="card-header-row">
+              <span class="card-step-badge">Konsep 1.4</span>
+              <h3 class="card-title">Cara Menggabungkan: Estafet atau Disisipkan?</h3>
+            </div>
+
+            <div class="b1-patterns">
+              <div class="b1-pattern">
+                <div class="b1-pattern-head">
+                  <span class="b1-pattern-title">🏃 Pola Estafet</span>
+                  <span class="b1-pattern-tag">contoh: GA-SA · Bab 3</span>
+                </div>
+                <svg class="b1-flow" id="flow-relay" viewBox="0 0 600 220" role="img" aria-label="Diagram alir pola estafet: Mulai, GA berulang, solusi terbaik diserahkan ke SA, SA berulang, Hasil">
+                  <defs>
+                    <marker id="b1-arrow-relay" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"></path></marker>
+                  </defs>
+                  <text class="b1-iter" x="10" y="24">Fase 1: GA</text>
+                  <path id="rl-e1" class="b1-edge" d="M82,130 L118,130" marker-end="url(#b1-arrow-relay)"></path>
+                  <path id="rl-e2" class="b1-edge" d="M258,130 L328,130" marker-end="url(#b1-arrow-relay)"></path>
+                  <text class="b1-flow-label" x="293" y="118">🏅 terbaik</text>
+                  <path id="rl-e3" class="b1-edge" d="M468,130 L506,130" marker-end="url(#b1-arrow-relay)"></path>
+                  <g id="rl-start" class="b1-node"><rect x="8" y="110" width="74" height="40" rx="20"></rect><text x="45" y="136">Mulai</text></g>
+                  <g id="rl-ga" class="b1-node">
+                    <path class="b1-loop" d="M160,97 C160,44 218,44 218,97" marker-end="url(#b1-arrow-relay)"></path>
+                    <text class="b1-flow-label" x="189" y="40">berulang tiap generasi</text>
+                    <rect x="118" y="97" width="140" height="66" rx="14"></rect>
+                    <text x="188" y="126">🦋 GA</text><text class="b1-sub" x="188" y="148">menjelajah luas</text>
+                  </g>
+                  <g id="rl-sa" class="b1-node">
+                    <path class="b1-loop" d="M370,97 C370,44 428,44 428,97" marker-end="url(#b1-arrow-relay)"></path>
+                    <text class="b1-flow-label" x="399" y="40">suhu turun bertahap</text>
+                    <rect x="328" y="97" width="140" height="66" rx="14"></rect>
+                    <text x="398" y="126">🔥 SA</text><text class="b1-sub" x="398" y="148">memoles detail</text>
+                  </g>
+                  <g id="rl-end" class="b1-node"><rect x="506" y="110" width="86" height="40" rx="20"></rect><text x="549" y="136">🏁 Hasil</text></g>
+                  <path id="rl-ga-orbit" class="b1-guide" d="M160,97 C160,44 218,44 218,97 C218,112 160,112 160,97"></path>
+                  <path id="rl-sa-orbit" class="b1-guide" d="M370,97 C370,44 428,44 428,97 C428,112 370,112 370,97"></path>
+                  <g class="b1-token"><circle r="9"></circle></g>
+                </svg>
+                <p class="b1-pattern-cap">Algoritma A <strong>selesai dulu</strong>, lalu hasil terbaiknya <strong>diserahkan</strong> ke algoritma B.</p>
+                <p class="b1-pattern-analogy">🏃‍♂️➜🏃‍♀️ Seperti lari estafet</p>
+              </div>
+
+              <div class="b1-pattern">
+                <div class="b1-pattern-head">
+                  <span class="b1-pattern-title">🧩 Pola Sisip</span>
+                  <span class="b1-pattern-tag">contoh: PSO-EO · Bab 2</span>
+                </div>
+                <svg class="b1-flow" id="flow-embed" viewBox="0 0 600 240" role="img" aria-label="Diagram alir pola sisip: Mulai, PSO, EO, cek selesai; jika belum kembali ke PSO, jika sudah Hasil">
+                  <defs>
+                    <marker id="b1-arrow-embed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"></path></marker>
+                  </defs>
+                  <text class="b1-iter" x="10" y="24">Iterasi ke-1</text>
+                  <path id="em-e1" class="b1-edge" d="M78,112 L110,112" marker-end="url(#b1-arrow-embed)"></path>
+                  <path id="em-e2" class="b1-edge" d="M252,112 L288,112" marker-end="url(#b1-arrow-embed)"></path>
+                  <path id="em-e3" class="b1-edge" d="M430,112 L460,112" marker-end="url(#b1-arrow-embed)"></path>
+                  <path id="em-no" class="b1-edge" d="M508,148 L508,200 L182,200 L182,148" marker-end="url(#b1-arrow-embed)"></path>
+                  <text class="b1-flow-label" x="345" y="222">belum → ulangi putaran</text>
+                  <path id="em-yes" class="b1-edge" d="M508,76 L508,46" marker-end="url(#b1-arrow-embed)"></path>
+                  <text class="b1-flow-label b1-label-left" x="518" y="66">ya</text>
+                  <g id="em-start" class="b1-node"><rect x="8" y="92" width="70" height="40" rx="20"></rect><text x="43" y="118">Mulai</text></g>
+                  <g id="em-pso" class="b1-node"><rect x="112" y="80" width="140" height="64" rx="14"></rect><text x="182" y="108">🐦 PSO</text><text class="b1-sub" x="182" y="130">gerakkan kawanan</text></g>
+                  <g id="em-eo" class="b1-node"><rect x="290" y="80" width="140" height="64" rx="14"></rect><text x="360" y="108">⚡ EO</text><text class="b1-sub" x="360" y="130">betulkan terburuk</text></g>
+                  <g id="em-dec" class="b1-node"><polygon points="462,112 508,76 554,112 508,148"></polygon><text class="b1-small" x="508" y="117">Selesai?</text></g>
+                  <g id="em-end" class="b1-node"><rect x="464" y="6" width="88" height="38" rx="19"></rect><text x="508" y="31">🏁 Hasil</text></g>
+                  <g class="b1-token"><circle r="9"></circle></g>
+                </svg>
+                <p class="b1-pattern-cap">Algoritma B <strong>dipanggil berulang</strong> di dalam putaran algoritma A.</p>
+                <p class="b1-pattern-analogy">👨‍🍳 Seperti memasak sambil dicicipi</p>
+              </div>
+            </div>
+
+            <div class="b1-tradeoff">
+              <div class="b1-trade is-pro">
+                <div class="b1-trade-title">✅ Kelebihan hybrid</div>
+                <ul><li>Hasil lebih baik &amp; lebih stabil</li><li>Lebih sulit terjebak local optimum</li></ul>
+              </div>
+              <div class="b1-trade is-con">
+                <div class="b1-trade-title">⚠️ Harga yang dibayar</div>
+                <ul><li>Parameter lebih banyak</li><li>Waktu per iterasi lebih lama</li><li>Desain lebih rumit</li></ul>
+              </div>
+            </div>
+            <p class="b1-footnote">💡 Hybrid tidak harus metaheuristik + metaheuristik. GA-SA di Bab 3 juga memakai <strong>Greedy</strong> (heuristik) saat antrean tugas kecil.</p>
+
+            <details class="speaker-notes">
+              <summary>🎤 Catatan Penjelas <span class="notes-hint">± 1 menit</span></summary>
+              <div class="notes-body">
+                <ol>
+                  <li><b>Pengantar:</b> <span class="say">“Setelah memilih pasangan, kita perlu memutuskan cara menggabungkannya. Secara sederhana ada dua pola.”</span></li>
+                  <li><b>Estafet (kiri):</b> <span class="say">“Seperti lari estafet: GA berlari dulu selama beberapa generasi, lalu menyerahkan solusi terbaiknya ke SA untuk dipoles. Ini pola GA-SA di Bab 3.”</span> Tunjuk bola yang berpindah dari kotak GA ke SA.</li>
+                  <li><b>Sisip (kanan):</b> <span class="say">“Seperti memasak sambil dicicipi: di dalam putaran PSO, EO dipanggil untuk membetulkan bagian terburuk, lalu PSO lanjut lagi, berulang sampai selesai. Ini pola PSO-EO di Bab 2.”</span> Tunjuk bola yang berputar kembali ke PSO.</li>
+                  <li><b>Untung–rugi:</b> <span class="say">“Hybrid tidak gratis. Hasilnya biasanya lebih baik dan stabil, tapi parameternya lebih banyak, waktu per iterasinya lebih lama, dan desainnya lebih rumit.”</span></li>
+                  <li><b>Transisi:</b> <span class="say">“Sebelum masuk ke pasangan pertama, kita kenalan dulu dengan medan ujinya.”</span></li>
+                </ol>
+                <p class="notes-qa"><b>Kalau ditanya klasifikasi formal:</b> Talbi (2002, <i>Journal of Heuristics</i>) mengelompokkan hybrid metaheuristik menurut <i>level</i> (low-level: satu komponen disisipkan ke algoritma lain; high-level: algoritma utuh bekerja sama) dan <i>mode</i> (relay: berurutan; teamwork: bekerja bersama/paralel). “Estafet” di sini ≈ <i>relay</i>.</p>
+              </div>
+            </details>
+          </article>
+
+          <!-- ===================== Card 1.5: Medan uji cloud + NP-Hard ===================== -->
+          <article class="game-card">
+            <div class="card-header-row">
+              <span class="card-step-badge">Konsep 1.5</span>
+              <h3 class="card-title">Medan Uji: Membagi Tugas ke Server Cloud</h3>
+            </div>
+
+            <div class="b1-cloudflow" aria-label="Antrean tugas masuk ke penjadwal lalu dibagi ke tiga VM">
+              <div class="b1-cf-box">
+                <div class="b1-cf-title">📦 Antrean Tugas</div>
+                <div class="b1-cf-tasks">
+                  <i style="--w:4; --c:#2563eb">T1</i><i style="--w:6; --c:#d97706">T2</i><i style="--w:8; --c:#dc2626">T3</i>
+                  <i style="--w:4; --c:#059669">T4</i><i style="--w:6; --c:#7c3aed">T5</i><i style="--w:2; --c:#db2777">T6</i>
+                </div>
+              </div>
+              <div class="b1-cf-arrow" aria-hidden="true"></div>
+              <div class="b1-cf-box b1-cf-brain">
+                <div class="b1-cf-emoji">🧠</div>
+                <div class="b1-cf-title">Penjadwal</div>
+                <div class="b1-cf-sub">algoritma hybrid</div>
+              </div>
+              <div class="b1-cf-arrow" aria-hidden="true"></div>
+              <div class="b1-cf-box">
+                <div class="b1-cf-title">🖥️ Server Virtual (VM)</div>
+                <div class="b1-vm-row"><span>VM-1 ⚡ 2x</span><div class="b1-vm-bar"><i style="--d:3.2s"></i></div></div>
+                <div class="b1-vm-row"><span>VM-2 ⚙️ 1x</span><div class="b1-vm-bar"><i style="--d:2.6s"></i></div></div>
+                <div class="b1-vm-row"><span>VM-3 🐢 0.5x</span><div class="b1-vm-bar"><i style="--d:3.8s"></i></div></div>
+              </div>
+            </div>
+
+            <div class="analogy-box">
+              <div class="analogy-box-title">🛒 Analogi Kasir Supermarket</div>
+              Membagi pembeli ke 3 kasir yang kecepatannya berbeda. Toko baru selesai saat kasir <strong>terakhir</strong> selesai → itulah
+              <button type="button" class="glossary-term" data-term="makespan">Makespan ℹ️</button>.
+            </div>
+
+            <div class="b1-goals">
+              <span class="b1-goal">🎯 Tujuan: makespan <strong>sekecil mungkin</strong></span>
+              <span class="b1-goal">⚖️ Caranya: <button type="button" class="glossary-term" data-term="loadbalancing">Load Balancing ℹ️</button> (beban merata)</span>
+            </div>
+
+            <div class="b1-np">
+              <div class="b1-np-head">🤯 Kenapa tidak dicoba <em>semua</em> kemungkinan saja?</div>
+              <div class="b1-np-controls">
+                <label for="np-n">📦 Jumlah tugas (N): <b id="np-n-val">8</b>
+                  <input type="range" id="np-n" min="3" max="60" value="8">
+                </label>
+                <label for="np-m">🖥️ Jumlah VM (M): <b id="np-m-val">3</b>
+                  <input type="range" id="np-m" min="2" max="10" value="3">
+                </label>
+              </div>
+              <div class="b1-np-big"><span id="np-formula">3<sup>8</sup></span> <span id="np-combos">= 6.561</span> <small>kemungkinan jadwal</small></div>
+              <div class="b1-np-time">⚡ Dicek 1 miliar jadwal per detik → <b id="np-time">instan</b></div>
+              <div class="b1-np-compare" id="np-compare"></div>
+              <div class="b1-timebar" aria-hidden="true">
+                <div class="b1-timebar-track"></div>
+                <div class="b1-tick" style="--p:8.3"><span>1 detik</span></div>
+                <div class="b1-tick is-up" style="--p:23.1"><span>1 jam</span></div>
+                <div class="b1-tick" style="--p:39.6"><span>1 tahun</span></div>
+                <div class="b1-tick is-up" style="--p:47.9"><span>100 tahun</span></div>
+                <div class="b1-tick is-end" style="--p:81.8"><span>umur alam semesta</span></div>
+                <div class="b1-timebar-marker" id="np-marker" style="left:0%"></div>
+              </div>
+              <p class="b1-np-conclusion">
+                Ruang solusi yang meledak seperti ini membuat masalahnya
+                <button type="button" class="glossary-term" data-term="nphard">NP-Hard ℹ️</button>
+                → perlu metaheuristik, dan agar tidak mudah terjebak: <strong>hybrid</strong>.
+              </p>
+            </div>
+
+            <details class="speaker-notes">
+              <summary>🎤 Catatan Penjelas <span class="notes-hint">± 1,5 menit</span></summary>
+              <div class="notes-body">
+                <ol>
+                  <li><b>Masalahnya:</b> <span class="say">“Kedua pasangan kami uji pada masalah yang sama: membagi tugas ke server virtual, atau VM, di cloud. Kecepatan tiap VM berbeda.”</span></li>
+                  <li><b>Analogi kasir:</b> <span class="say">“Seperti 3 kasir dengan kecepatan berbeda. Toko baru selesai saat kasir terakhir selesai. Waktu itulah makespan. Supaya makespan kecil, bebannya harus merata. Itu yang disebut load balancing.”</span></li>
+                  <li><b>Slider, mulai di 8 tugas &amp; 3 VM</b> (sama dengan studi kasus Bab 4): <span class="say">“Hanya 6.561 kemungkinan, komputer bisa mengecek semuanya dalam sekejap.”</span></li>
+                  <li><b>Geser N ke 50 dan M ke 10:</b> <span class="say">“Sekarang 10 pangkat 50 kemungkinan. Walaupun dicek satu miliar per detik, butuh waktu jauh melebihi umur alam semesta.”</span> Tunjuk penanda di bar waktu.</li>
+                  <li><b>Kesimpulan:</b> <span class="say">“Masalah yang ruang solusinya meledak seperti ini termasuk NP-Hard. Karena tidak mungkin dicek semua, kita pakai metaheuristik, dan supaya tidak mudah terjebak, kita pakai hybrid.”</span></li>
+                </ol>
+                <p class="notes-qa"><b>Rumusnya:</b> jumlah kemungkinan = M<sup>N</sup>, karena setiap tugas (N buah) bisa ditaruh di salah satu dari M VM.<br>
+                <b>Kalau ditanya kenapa studi kasus Bab 4 kecil:</b> sengaja kecil supaya prosesnya bisa divisualkan. Di dunia nyata jumlah tugasnya bisa ribuan.</p>
+              </div>
+            </details>
+          </article>
+
+          <!-- ===================== Card 1.6: Mini-lab + ringkasan ===================== -->
+          <article class="game-card">
+            <div class="card-header-row">
+              <span class="card-step-badge">Mini-Lab 1.6</span>
+              <h3 class="card-title">Coba Jadi Penjadwal: Turunkan Makespan-nya!</h3>
             </div>
             <p class="card-body-text">
-              Algoritma pencarian biasa sering kali puas begitu menemukan solusi yang "lumayan bagus" di sekitarnya, padahal masih ada solusi jauh lebih cepat di lembah sebelah. Inilah perbedaan mendasar antara
-              <button type="button" class="glossary-term" data-term="optima">Local vs Global Optima ℹ️</button>.
+              Klik tugas untuk memindahkannya ke VM berikutnya. <strong>Makespan</strong> = waktu VM yang paling lama selesai.
             </p>
-            <div class="workflow-grid">
-              <div class="workflow-step-card">
-                <div class="wf-num">🔭</div>
-                <div class="wf-title">Eksplorasi Global (PSO &amp; GA)</div>
-                <div class="wf-desc">
-                  Menyebar banyak agen/kandidat ke seluruh peta kemungkinan secara serentak agar cepat menemukan wilayah solusi terbaik secara luas.
-                </div>
-              </div>
-              <div class="workflow-step-card">
-                <div class="wf-num">🔬</div>
-                <div class="wf-title">Eksploitasi Lokal &amp; Pelarian (EO &amp; SA)</div>
-                <div class="wf-desc">
-                  Membedah detail komponen terburuk atau berani mengambil langkah berisiko terukur untuk melompat keluar dari jebakan <em>Local Optimum</em>.
-                </div>
-              </div>
-              <div class="workflow-step-card">
-                <div class="wf-num">🤝</div>
-                <div class="wf-title">Kekuatan Sinergi Hybrid</div>
-                <div class="wf-desc">
-                  Menggabungkan kecepatan eksplorasi populasi (PSO / GA) dengan ketajaman perbaikan lokal (EO / SA) menghasilkan jadwal yang jauh lebih seimbang dan konsisten.
-                </div>
-              </div>
+            <div class="mini-sandbox-grid" id="mini-sandbox-container"></div>
+            <div class="analogy-box" id="mini-sandbox-score" style="margin-top:16px;">
+              ⏱️ <strong>Makespan Saat Ini: — detik</strong>
             </div>
+
+            <div class="b1-recap">
+              <div class="b1-recap-tile"><span class="b1-recap-icon">🧩</span><b>Apa?</b><p>Gabungan ≥ 2 algoritma yang saling menutupi kelemahan</p></div>
+              <div class="b1-recap-tile"><span class="b1-recap-icon">❓</span><b>Kenapa?</b><p>Tak ada algoritma yang kuat di eksplorasi <em>dan</em> eksploitasi sekaligus</p></div>
+              <div class="b1-recap-tile"><span class="b1-recap-icon">🔧</span><b>Bagaimana?</b><p>Pola estafet (GA-SA) atau pola sisip (PSO-EO)</p></div>
+            </div>
+
+            <div class="finish-chapter-bar">
+              <button type="button" class="start-blue-btn" id="b1-next-chapter">Lanjut ke Bab 2: Hybrid PSO-EO ➜</button>
+            </div>
+
+            <details class="speaker-notes">
+              <summary>🎤 Catatan Penjelas <span class="notes-hint">± 1 menit · boleh dilewati jika waktu mepet</span></summary>
+              <div class="notes-body">
+                <ol>
+                  <li><b>Ajak penonton:</b> <span class="say">“Sekarang coba rasakan jadi penjadwal.”</span> Minta satu teman/penonton mengklik. Petunjuk: pindahkan tugas berat dari VM-3 (lambat) ke VM-1 (cepat). Jadwal terbaik untuk kasus ini adalah <b>makespan 7,0 detik</b>.</li>
+                  <li><b>Kaitkan:</b> <span class="say">“Saat kita coba-coba memindah tugas jauh-jauh, itu eksplorasi. Saat kita merapikan sedikit demi sedikit, itu eksploitasi. Di Bab 2 dan 3, pasangan hybrid melakukan ini secara otomatis.”</span></li>
+                  <li><b>Tutup dengan ringkasan</b> tiga kotak (Apa, Kenapa, Bagaimana), lalu klik <b>Lanjut ke Bab 2</b> dan serahkan ke pembicara berikutnya.</li>
+                </ol>
+              </div>
+            </details>
           </article>
         </div>
       </section>
@@ -593,5 +970,6 @@
   </div>
 
 <script src="script.js"></script>
+<script src="bab1.js"></script>
 </body>
 </html>

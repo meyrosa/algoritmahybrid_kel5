@@ -554,6 +554,21 @@ if (closeAndHomeBtn) {
       title: '🌡️ Cooling Schedule & Kriteria Metropolis (SA)',
       def: 'Jadwal penurunan suhu bertahap pada Simulated Annealing. Saat suhu T tinggi, probabilitas exp(-Δf/T) mengizinkan langkah yang sedikit memperburuk skor untuk keluar dari jebakan lokal.',
       analogy: '⚔️ Analogi: Pandai besi memanaskan pedang hingga membara agar mudah ditempa ulang bentuknya, lalu mendinginkannya perlahan agar bilah baja mengunci kuat.'
+    },
+    eksplorasi: {
+      title: '🔭 Eksplorasi (Exploration)',
+      def: 'Kemampuan algoritma menjelajahi wilayah ruang solusi yang luas dan belum dikunjungi, agar tidak melewatkan wilayah yang berpotensi berisi solusi terbaik.',
+      analogy: '🗺️ Analogi: Turis berkeliling ke banyak kota untuk mencari kota dengan kuliner paling enak.'
+    },
+    eksploitasi: {
+      title: '🔬 Eksploitasi (Exploitation)',
+      def: 'Kemampuan algoritma menggali lebih dalam di sekitar solusi bagus yang sudah ditemukan, untuk menyempurnakannya sedikit demi sedikit.',
+      analogy: '🍜 Analogi: Setelah menemukan kota terenak, turis itu mencoba warung-warung di kota tersebut untuk menemukan satu warung yang paling enak.'
+    },
+    nphard: {
+      title: '🤯 NP-Hard',
+      def: 'Kelompok masalah yang sampai sekarang belum diketahui punya algoritma cepat (waktu polinomial) untuk menjamin solusi optimal. Waktu untuk mencari solusi pasti meledak seiring bertambahnya ukuran masalah.',
+      analogy: '🔐 Analogi: Menebak kode gembok. Setiap tambah satu digit, jumlah kemungkinannya jadi 10 kali lipat.'
     }
   };
 
