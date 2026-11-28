@@ -541,7 +541,7 @@
             <p class="card-body-text">
               Dalam literatur penjadwalan tugas cloud oleh <strong>Cheikh &amp; Walker (2022)</strong> serta fondasi <strong>Chen et al. (2010)</strong>, setiap kandidat jadwal tidak direpresentasikan sebagai daftar angka biasa, melainkan sebuah
               <button type="button" class="glossary-term" data-term="binarymatrix">Matriks Biner (Task × VM) ℹ️</button>
-              berukuran $N \times M$, di mana nilai <strong>1</strong> menandakan tugas $i$ ditugaskan ke VM $j$, dan setiap baris tepat memiliki satu angka 1.
+              berukuran <strong>N × M</strong>, di mana nilai <strong>1</strong> menandakan tugas <em>i</em> ditugaskan ke VM <em>j</em>, dan setiap baris tepat memiliki satu angka 1.
             </p>
             <div class="analogy-box">
               <div class="analogy-box-title">🐦 Analogi Kawanan Burung &amp; Inspektur Pelatuk</div>
@@ -553,7 +553,7 @@
                 <div class="wf-num">1</div>
                 <div class="wf-title">Inisialisasi Matriks Biner</div>
                 <div class="wf-desc">
-                  Bangkitkan populasi partikel berupa <strong>Matriks Biner ($N \times M$)</strong> acak yang valid (setiap tugas tepat masuk ke satu VM).
+                  Bangkitkan populasi partikel berupa <strong>Matriks Biner (N × M)</strong> acak yang valid (setiap tugas tepat masuk ke satu VM).
                 </div>
               </div>
               <div class="workflow-step-card">
@@ -657,14 +657,14 @@
             <p class="card-body-text">
               Pada kerangka kerja <strong>Tanha et al. (2021)</strong>, tugas yang masuk ke dalam antrean Cloud dikelola terlebih dahulu melalui mekanisme
               <button type="button" class="glossary-term" data-term="slidingwindow">Variable-Length Sliding Window ℹ️</button>.
-              Jika jumlah tugas dalam jendela antrean lebih sedikit atau sama dengan jumlah VM tersedia ($N \le M$), sistem langsung memakai jalur cepat
+              Jika jumlah tugas dalam jendela antrean lebih sedikit atau sama dengan jumlah VM tersedia (<strong>N ≤ M</strong>), sistem langsung memakai jalur cepat
               <button type="button" class="glossary-term" data-term="greedy">Greedy Algorithm ℹ️</button>.
-              Namun saat tugas membludak ($N > M$), siklus evolusi GA dan pendinginan termodinamika SA mengambil alih kendali.
+              Namun saat tugas membludak (<strong>N &gt; M</strong>), siklus evolusi GA dan pendinginan termodinamika SA mengambil alih kendali.
             </p>
 
             <div class="analogy-box">
               <div class="analogy-box-title">🦋🔥 Analogi Taman Kupu-Kupu &amp; Tungku Pandai Besi</div>
-              Di <strong>Fase 1 (Genetic Algorithm)</strong>, dua kupu-kupu induk terbaik bertemu di udara untuk memadukan corak sayap genetik mereka (<button type="button" class="glossary-term" data-term="crossover">Crossover &amp; Mutation ℹ️</button>) melahirkan generasi jadwal baru. Selanjutnya, kromosom terbaik dikirim ke <strong>Fase 2 (Tungku Pandai Besi Simulated Annealing)</strong>: saat suhu tungku masih panas membara, pandai besi berani menukar posisi balok tugas meski sempat membuat beban naik sementara (kriteria Metropolis $e^{-\Delta f / T}$) demi melompati jebakan <em>local optima</em>, lalu perlahan mendinginkan suhu (<button type="button" class="glossary-term" data-term="cooling">Cooling Schedule ℹ️</button>) hingga logam jadwal mengeras sempurna!
+              Di <strong>Fase 1 (Genetic Algorithm)</strong>, dua kupu-kupu induk terbaik bertemu di udara untuk memadukan corak sayap genetik mereka (<button type="button" class="glossary-term" data-term="crossover">Crossover &amp; Mutation ℹ️</button>) melahirkan generasi jadwal baru. Selanjutnya, kromosom terbaik dikirim ke <strong>Fase 2 (Tungku Pandai Besi Simulated Annealing)</strong>: saat suhu tungku masih panas membara, pandai besi berani menukar posisi balok tugas meski sempat membuat beban naik sementara (kriteria Metropolis <strong>e<sup>−Δf / T</sup></strong>) demi melompati jebakan <em>local optima</em>, lalu perlahan mendinginkan suhu (<button type="button" class="glossary-term" data-term="cooling">Cooling Schedule ℹ️</button>) hingga logam jadwal mengeras sempurna!
             </div>
 
             <div class="workflow-grid">
@@ -672,7 +672,7 @@
                 <div class="wf-num">1</div>
                 <div class="wf-title">Sliding Window &amp; Percabangan Greedy</div>
                 <div class="wf-desc">
-                  Kelompokkan tugas dalam <em>Variable-Length Sliding Window</em>. Jika tugas $\le$ jumlah VM, langsung jadwalkan via <strong>Greedy</strong>. Jika lebih banyak, lanjut ke GA-SA.
+                  Kelompokkan tugas dalam <em>Variable-Length Sliding Window</em>. Jika tugas ≤ jumlah VM, langsung jadwalkan via <strong>Greedy</strong>. Jika lebih banyak, lanjut ke GA-SA.
                 </div>
               </div>
               <div class="workflow-step-card">
@@ -684,16 +684,16 @@
               </div>
               <div class="workflow-step-card">
                 <div class="wf-num">3</div>
-                <div class="wf-title">Fase 2 Thermodynamic SA ($T &gt; T_{\min}$)</div>
+                <div class="wf-title">Fase 2 Thermodynamic SA (T &gt; T<sub>min</sub>)</div>
                 <div class="wf-desc">
-                  Uji <strong>3 Operator Tetangga</strong> (<em>Swap, Insertion, Inversion</em>). Terapkan kriteria penerimaan Metropolis $\exp(-\Delta f / T)$ saat suhu panas untuk kabur dari <em>local optima</em>.
+                  Uji <strong>3 Operator Tetangga</strong> (<em>Swap, Insertion, Inversion</em>). Terapkan kriteria penerimaan Metropolis <strong>exp(−Δf / T)</strong> saat suhu panas untuk kabur dari <em>local optima</em>.
                 </div>
               </div>
               <div class="workflow-step-card">
                 <div class="wf-num">4</div>
                 <div class="wf-title">Cooling Schedule &amp; Output Optimal</div>
                 <div class="wf-desc">
-                  Turunkan suhu secara bertahap ($T \leftarrow \alpha \cdot T$) hingga mencapai kristal solusi terdingin dan paling stabil sebagai jadwal akhir.
+                  Turunkan suhu secara bertahap (<strong>T ← α · T</strong>) hingga mencapai kristal solusi terdingin dan paling stabil sebagai jadwal akhir.
                 </div>
               </div>
             </div>
@@ -724,6 +724,7 @@
                 <button type="button" class="sim-btn active-op" data-sa-op="swap">🔥 Op 1: Swap</button>
                 <button type="button" class="sim-btn" data-sa-op="insertion">🔥 Op 2: Insertion</button>
                 <button type="button" class="sim-btn" data-sa-op="inversion">🔥 Op 3: Inversion</button>
+                <button type="button" class="sim-btn primary" id="gasa-to-step4">❄️ Hasil Pendinginan (9.0s)</button>
               </div>
             </div>
 
@@ -872,7 +873,7 @@
                   </tr>
                   <tr>
                     <td><strong>Representasi Solusi</strong></td>
-                    <td>Matriks Biner ($N \times M$) dengan pembaruan kecepatan &amp; fungsi transfer</td>
+                    <td>Matriks Biner (N × M) dengan pembaruan kecepatan &amp; fungsi transfer</td>
                     <td>Kromosom urutan tugas / vektor pemetaan VM dengan jendela antrean dinamis</td>
                   </tr>
                   <tr>
@@ -883,7 +884,7 @@
                   <tr>
                     <td><strong>Cara Kabur dari Local Optima</strong></td>
                     <td>Menghitung <em>fitness lokal</em> tiap VM, memilih VM paling overload (<em>power-law</em>), dan memutasi tugasnya</td>
-                    <td>Menerima solusi lebih buruk sementara via probabilitas Metropolis $\exp(-\Delta f / T)$ saat suhu panas</td>
+                    <td>Menerima solusi lebih buruk sementara via probabilitas Metropolis <strong>exp(−Δf / T)</strong> saat suhu panas</td>
                   </tr>
                   <tr>
                     <td><strong>Operator Perbaikan Lokal</strong></td>
