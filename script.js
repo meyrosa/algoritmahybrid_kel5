@@ -1230,6 +1230,15 @@ if (closeAndHomeBtn) {
   let gasaStepIdx = 0;
   let gasaAutoTimer = null;
 
+ function pauseGasaAutoPlay() {
+    if (gasaAutoTimer) {
+      clearInterval(gasaAutoTimer);
+      gasaAutoTimer = null;
+      const autoBtn = document.getElementById('gasa-auto');
+      if (autoBtn) autoBtn.textContent = '▶️ Auto Play';
+    }
+  }
+
   function setSaOperator(op) {
     currentSaOp = op;
     document.querySelectorAll('[data-sa-op]').forEach(btn => {
@@ -1242,23 +1251,55 @@ if (closeAndHomeBtn) {
 
   document.querySelectorAll('[data-sa-op]').forEach(btn => {
     btn.addEventListener('click', () => {
+      pauseGasaAutoPlay();
       setSaOperator(btn.getAttribute('data-sa-op'));
-      if (gasaStepIdx < 2) {
-        gasaStepIdx = 2;
-        updateGasaUI();
-      }
+      gasaStepIdx = 2;
+      updateGasaUI();
     });
   });
 
+  document.querySelectorAll('[data-theater-sa]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      pauseGasaAutoPlay();
+      setSaOperator(btn.getAttribute('data-theater-sa'));
+      gasaStepIdx = 2;
+      updateGasaUI();
+      syncTheaterNarrator();
+    });
+  });
+
+  const saOpDetails = {
+    swap: {
+      label: 'Swap (Tukar Posisi 2 Tugas)',
+      trialMakespan: '10.0s',
+      narrator: '🔥 SWAP: T5 & T3 bertukar tempat ➔ Beban VM [7.0s, 10.0s, 8.0s] (Makespan uji: 10.0s)!',
+      desc: 'Operator SWAP menukar T5 (VM-2) dan T3 (VM-1) secara langsung. Beban VM-2 turun dari 12.0s ke 10.0s sehingga Makespan sementara menjadi 10.0s.'
+    },
+    insertion: {
+      label: 'Insertion (Cabut & Sisipkan Tugas)',
+      trialMakespan: '9.0s',
+      narrator: '🔥 INSERTION: T5 disisipkan ke VM-1 ➔ Beban VM [9.0s, 6.0s, 8.0s] (Makespan uji: 9.0s)!',
+      desc: 'Operator INSERTION mencabut T5 (6u) dari VM-2 dan menyisipkannya ke VM-1 (2.0x), membuat beban VM-1 menjadi 9.0s dan VM-2 turun ke 6.0s.'
+    },
+    inversion: {
+      label: 'Inversion (Balik Urutan Blok Tugas)',
+      trialMakespan: '12.5s (Metropolis)',
+      narrator: '🔥 INVERSION: Blok tugas dibalik (Makespan uji: 12.5s) — Diterima exp(-Δf/T) saat suhu panas!',
+      desc: 'Operator INVERSION membalik urutan blok tugas sehingga Makespan sementara menjadi 12.5s lalu diterima kriteria Metropolis exp(-Δf/T) saat suhu masih panas.'
+    }
+  };
+
   function updateGasaUI() {
     const step = gasaSteps[gasaStepIdx];
-    const opLabels = {
-      swap: 'Swap (Tukar 2 Tugas)',
-      insertion: 'Insertion (Sisipkan Tugas ke VM Cepat)',
-      inversion: 'Inversion (Balik Urutan Sub-Blok)'
-    };
-    document.getElementById('gasa-detail-title').textContent = `${step.title} • Operator SA: ${opLabels[currentSaOp]}`;
-    document.getElementById('gasa-detail-desc').textContent = step.desc;
+    const opInfo = saOpDetails[currentSaOp];
+
+    document.getElementById('gasa-detail-title').textContent =
+      gasaStepIdx === 2
+        ? `${step.title} • ${opInfo.label} • Makespan Uji: ${opInfo.trialMakespan}`
+        : `${step.title} • Operator SA: ${opInfo.label}`;
+
+    document.getElementById('gasa-detail-desc').textContent =
+      gasaStepIdx === 2 ? opInfo.desc : step.desc;
   }
 
   function renderGasaCanvas(ctx, W, H, ts) {
@@ -1342,6 +1383,12 @@ if (closeAndHomeBtn) {
     ctx.fillStyle = step.temp > 600 ? '#ef4444' : step.temp > 300 ? '#f59e0b' : '#38bdf8';
     ctx.fill();
 
+    const saTrialMakespanMap = {
+      swap: 10.0,
+      insertion: 9.0,
+      inversion: 12.5
+    };
+
     drawVMServersAndStacks(ctx, {
       vmCentersX,
       baseY,
@@ -1349,6 +1396,7 @@ if (closeAndHomeBtn) {
       stacks: step.stacks,
       speeds: gasaSpeeds,
       pxPerSec: 15,
+      makespanSec: step.phase === 'sa-fireball' ? saTrialMakespanMap[currentSaOp] : null,
       deltaText: step.delta,
       highlightTask: step.phase === 'sa-cooled' ? 'T5' : null,
       timeSec: t
@@ -1368,40 +1416,62 @@ if (closeAndHomeBtn) {
       ctx.arc(fireX, fireY, 6, 0, Math.PI * 2);
       ctx.fill();
 
-      const swapAngle = t * 3.2;
       const midX = (vmCentersX[0] + vmCentersX[1]) / 2;
-      const midY = 125;
-      const bAx = midX + Math.cos(swapAngle) * 48;
-      const bAy = midY + Math.sin(swapAngle) * 18;
-      const bBx = midX + Math.cos(swapAngle + Math.PI) * 48;
-      const bBy = midY + Math.sin(swapAngle + Math.PI) * 18;
+      const animY = 122;
 
-      const labelA = currentSaOp === 'swap' ? 'T5 ⇄' : currentSaOp === 'insertion' ? 'T5 ➔ VM1' : 'T2-T5 ↻';
-      const labelB = currentSaOp === 'swap' ? '⇄ T3' : currentSaOp === 'insertion' ? 'Geser' : 'Inversi';
+      function drawOperatorBlock(bx, by, bgColor, textLabel) {
+        drawRoundedRect(ctx, bx - 38, by - 14, 76, 28, 7);
+        ctx.fillStyle = bgColor;
+        ctx.fill();
+        ctx.strokeStyle = '#facc15';
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
 
-      drawRoundedRect(ctx, bAx - 34, bAy - 14, 68, 28, 7);
-      ctx.fillStyle = TASK_COLORS.T5;
-      ctx.fill();
-      ctx.strokeStyle = '#facc15';
-      ctx.lineWidth = 2;
-      ctx.stroke();
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '700 12px "Fredoka", sans-serif';
-      ctx.fillText(labelA, bAx, bAy);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '700 12px "Fredoka", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(textLabel, bx, by);
+      }
 
-      drawRoundedRect(ctx, bBx - 34, bBy - 14, 68, 28, 7);
-      ctx.fillStyle = TASK_COLORS.T3;
-      ctx.fill();
-      ctx.strokeStyle = '#facc15';
-      ctx.lineWidth = 2;
-      ctx.stroke();
-      ctx.fillStyle = '#ffffff';
-      ctx.fillText(labelB, bBx, bBy);
+      if (currentSaOp === 'swap') {
+        const angle = t * 3.0;
+        const bAx = midX + Math.cos(angle) * 52;
+        const bAy = animY + Math.sin(angle) * 14;
+        const bBx = midX + Math.cos(angle + Math.PI) * 52;
+        const bBy = animY + Math.sin(angle + Math.PI) * 14;
+
+        drawOperatorBlock(bAx, bAy, TASK_COLORS.T5, 'T5 ⇄');
+        drawOperatorBlock(bBx, bBy, TASK_COLORS.T3, '⇄ T3');
+      } else if (currentSaOp === 'insertion') {
+        const slide = Math.sin(t * 2.8);
+        const bTargetX = midX + 55;
+        const bInsertX = midX - 55 + (slide * 0.5 + 0.5) * 78;
+        const bInsertY = animY - Math.abs(slide) * 14;
+
+        drawOperatorBlock(bTargetX, animY, TASK_COLORS.T3, 'Antrean VM-1');
+        drawOperatorBlock(bInsertX, bInsertY, TASK_COLORS.T5, 'T5 ➔ Masuk');
+      } else {
+        const rot = t * 2.4;
+        const blocks = [
+          { id: 'T2', color: TASK_COLORS.T2, offset: -64 },
+          { id: 'T3', color: TASK_COLORS.T3, offset: 0 },
+          { id: 'T5', color: TASK_COLORS.T5, offset: 64 }
+        ];
+        blocks.forEach((blk, i) => {
+          const factor = Math.cos(rot + i * 0.7);
+          const bx = midX + blk.offset * factor;
+          const by = animY + Math.sin(rot + i * 0.7) * 16;
+          drawOperatorBlock(bx, by, blk.color, `${blk.id} ↻`);
+        });
+      }
     }
 
-    drawLiveNarratorBanner(ctx, W, H, step.narrator);
+    const activeNarrator = step.phase === 'sa-fireball'
+      ? saOpDetails[currentSaOp].narrator
+      : step.narrator;
+    drawLiveNarratorBanner(ctx, W, H, activeNarrator);
   }
-
   document.getElementById('gasa-prev').addEventListener('click', () => {
     gasaStepIdx = (gasaStepIdx - 1 + gasaSteps.length) % gasaSteps.length;
     updateGasaUI();
@@ -1430,6 +1500,18 @@ if (closeAndHomeBtn) {
     }
   });
   updateGasaUI();
+
+  const toStep4Btn = document.getElementById('gasa-to-step4');
+  if (toStep4Btn) {
+    toStep4Btn.addEventListener('click', () => {
+      pauseGasaAutoPlay();
+      gasaStepIdx = 3;
+      updateGasaUI();
+      if (typeof syncTheaterNarrator === 'function') {
+        syncTheaterNarrator();
+      }
+    });
+  }
 
   /* =========================================================================
      9. SIMULATION 3: BAB 4 SIDE-BY-SIDE ARENA (8 TASKS FLASH SALE)
@@ -1661,7 +1743,9 @@ if (closeAndHomeBtn) {
     if (activeTheaterSim === 'pso') {
       theaterNarrator.textContent = psoSteps[psoStepIdx].narrator;
     } else if (activeTheaterSim === 'gasa') {
-      theaterNarrator.textContent = gasaSteps[gasaStepIdx].narrator;
+      theaterNarrator.textContent = gasaStepIdx === 2
+        ? saOpDetails[currentSaOp].narrator
+        : gasaSteps[gasaStepIdx].narrator;
     } else if (activeTheaterSim === 'arena') {
       theaterNarrator.textContent = arenaSteps[arenaStepIdx].narrator;
     }
