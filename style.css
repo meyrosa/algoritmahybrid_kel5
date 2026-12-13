@@ -1270,3 +1270,55 @@ sup, sub {
   sup strong, sub strong {
     font-size: inherit;
   }
+
+.b4-recap {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.b4-recap-tile {
+  background: var(--card-solid, #fff);
+  border: 2px solid var(--card-border, rgba(0, 0, 0, 0.1));
+  border-top: 5px solid var(--accent-primary, #3b82f6);
+  border-radius: 16px;
+  padding: 14px 16px;
+  text-align: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.b4-recap-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.b4-recap-icon {
+  display: block;
+  font-size: 1.8rem;
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+
+.b4-recap-tile b {
+  display: block;
+  font-family: var(--font-display, inherit);
+  font-size: 1.1rem;
+  color: var(--text-primary, #111);
+  margin-bottom: 4px;
+}
+
+.b4-recap-tile p {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-secondary, #555);
+  line-height: 1.45;
+}
+
+@media (max-width: 640px) {
+  .b4-recap {
+    grid-template-columns: 1fr;
+  }
+}
